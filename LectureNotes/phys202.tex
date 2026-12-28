@@ -1,0 +1,38 @@
+% Build from the repository root with:
+% latexmk -cd -pdf LectureNotes/phys202.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,bm,booktabs,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{caption,fancyhdr}
+\usepackage[colorlinks=true,allcolors=inkblue]{hyperref}
+
+\definecolor{inkblue}{HTML}{174A72}
+\definecolor{rust}{HTML}{A84125}
+\definecolor{teal}{HTML}{187066}
+\tikzset{
+  >={Latex[length=2.5mm]},
+  axis/.style={->,gray!80!black},
+  vector/.style={->,very thick,inkblue},
+  force/.style={->,very thick,rust},
+  guide/.style={dashed,gray}
+}
+\captionsetup{font=small,labelfont={bf,color=inkblue},skip=5pt,hypcap=false}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily PHYS 202}
+\fancyhead[R]{\small\sffamily Christopher Newport University}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\vect}[1]{\bm{#1}}
+\newcommand{\unitvec}[1]{\hat{\bm{#1}}}
+\newcommand{\diagramcaption}[1]{\captionof{figure}{#1}}
+\providecommand{\PHYSWeekFile}{Week1/lecture-notes}
+
+\begin{document}
+\input{\PHYSWeekFile}
+\end{document}

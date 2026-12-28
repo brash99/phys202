@@ -43,6 +43,22 @@ Physics Topics:
 - Alternating-Current Circuits
 - Electromagnetic Waves
 
+LaTeX lecture notes
+---------------------------
+
+[Week 1 PDF](output/pdf/PHYS202-Week1.pdf) covers physical models, vectors,
+and Newtonian gravity. Edit the [Week 1 source](LectureNotes/Week1/lecture-notes.tex)
+and run `latexmk -cd -pdf LectureNotes/phys202.tex` from the repository root
+to build the notes with LaTeX and TikZ.
+
+[Week 2 PDF](output/pdf/PHYS202-Week2.pdf) covers gravitational fields,
+Kepler's laws, and orbital energy. Edit the [Week 2 source](LectureNotes/Week2/lecture-notes.tex)
+and run `latexmk -cd -pdf LectureNotes/phys202-week2.tex` to build it.
+
+[Week 3 PDF](output/pdf/PHYS202-Week3.pdf) covers Coulomb's law, electric
+fields, and dipoles. Edit the [Week 3 source](LectureNotes/Week3/lecture-notes.tex)
+and run `latexmk -cd -pdf LectureNotes/phys202-week3.tex` to build it.
+
 Example Python codes and notebooks
 ---------------------------
 

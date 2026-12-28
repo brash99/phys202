@@ -1,0 +1,444 @@
+% Included from ../phys202.tex.
+{\sffamily\color{inkblue}\large Week 1}\par
+{\sffamily\bfseries\LARGE Physical Models, Vectors, and Gravity}\par
+\vspace{4pt}
+
+\section{Lecture 1. How physics models nature}
+
+The word \emph{physics} comes from the Greek \emph{physis}, meaning
+nature. Physics uses measurements to build and test models of the natural
+world. Think of the opening lecture's paintings of Venice and Giverny.
+A photograph and a painting can draw attention to different features of the
+same scene. A physical model also selects features to represent. We judge it
+by how well its predictions agree with measurements.
+
+\subsection*{From observation to prediction}
+
+\begin{enumerate}
+  \item Identify a pattern and propose a model that could explain it.
+  \item Use the model to make a quantitative prediction.
+  \item Compare that prediction with measurements, taking uncertainty into account.
+  \item Revise the model or test it under new conditions.
+\end{enumerate}
+
+\textbf{Occam's razor.} When competing models account for the same
+evidence, prefer the one that requires fewer assumptions. For example,
+Earth-based coordinates can describe the apparent motion of the planets.
+A Sun-centered model gives a simpler account of their orbital motion and of
+why a planet sometimes appears to reverse direction against distant stars.
+
+\subsection*{What can we measure?}
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Quantity & SI unit & Quantity & SI unit \\
+\midrule
+Length & metre ($\mathrm{m}$) & Speed & $\mathrm{m/s}$ \\
+Mass & kilogram ($\mathrm{kg}$) & Density & $\mathrm{kg/m^3}$ \\
+Time & second ($\mathrm{s}$) & Force & newton ($\mathrm{N}$) \\
+Temperature & kelvin ($\mathrm{K}$) & Energy & joule ($\mathrm{J}$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A moving object can transfer energy in a collision. Its kinetic energy is
+$K=\tfrac12 mv^2$, so doubling its speed quadruples $K$ at fixed mass.
+When a force acts through a displacement it can transfer energy by doing
+\emph{work}. One joule equals one newton metre.
+Energy can also be stored in gravitational configurations, in the
+microscopic motion and interactions of particles, and in atomic and nuclear
+configurations. Many physical processes convert energy from one form to another.
+
+\subsection*{Light, mass, and binding energy}
+
+Radio waves, microwaves, infrared, visible light, ultraviolet, and X-rays
+are all electromagnetic radiation. Photons have zero rest mass and carry energy.
+Einstein's relation $E_0=mc^2$ gives the rest energy of a system.
+A bound hydrogen atom has lower rest energy than a separated proton and
+electron at rest. Forming the ground state releases that energy difference
+(up to about $13.6\,\mathrm{eV}$ from the separated threshold), and ionizing
+a ground-state atom requires supplying it.
+
+\clearpage
+\subsection*{The expanding universe}
+
+The Big Bang model describes an early, hot, dense universe whose space
+expanded and cooled. Extrapolating to the Planck epoch takes us into a regime
+where a reliable quantum theory of gravity is needed. Inflation is a
+proposed period of rapid early expansion that can account for the
+large-scale uniformity and near-flatness of the universe, and can stretch
+small fluctuations into seeds of later structure. In inflationary models,
+reheating transfers energy into particles and radiation. The hot plasma
+then cools as the universe expands.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small,align=center}]
+  \draw[axis] (-0.3,0) -- (13.6,0);
+  \foreach \x/\label in {0.9/{Early expansion\\(inflation proposed)},4.5/{Hot plasma\\expands and cools},8.1/{Neutral atoms form\\photons decouple},11.8/{Today\\microwave background}} {
+    \fill[inkblue] (\x,0) circle (2.1pt);
+    \node[above=6pt] at (\x,0) {\label};
+  }
+\end{tikzpicture}
+\diagramcaption{Selected stages in cosmic history. Time increases to the right.
+Spacing is schematic.}
+\end{center}
+
+Around $380{,}000$ years into cosmic history, the plasma cooled enough for
+electrons and nuclei to form neutral atoms. This stage is called
+\emph{recombination}. With fewer free electrons available to scatter them,
+photons traveled much more freely. Cosmic expansion stretched the
+wavelengths of this pre-existing radiation. Today we observe it as the
+\textbf{cosmic microwave background} (CMB), with a temperature of about
+$2.725\,\mathrm{K}$ and intrinsic fluctuations of order $10^{-5}$.
+The fluctuations carry information about the early universe.
+\hfill\href{https://science.nasa.gov/universe/glossary/}{NASA}
+
+\subsection*{What does the universe contain?}
+
+\textbf{Ordinary matter.} Atoms form the materials we encounter.
+Atoms contain negatively charged electrons and a nucleus made of
+positively charged protons and neutral neutrons. Protons and neutrons
+have similar masses, about $1{,}800$ times the electron mass. Electric attraction
+binds electrons to the nucleus. Quantum mechanics accounts for discrete
+atomic energy levels and helps explain the structure of the periodic table.
+
+\textbf{Dark matter.} In many galaxies, stars and gas far from the center
+orbit faster than expected from the gravity of visible matter alone.
+An extended halo of unseen matter can account for the extra
+gravitational pull. Roughly, for a circular orbit around a
+spherically distributed mass, $v^2=GM(<r)/r$. A flat rotation curve
+then implies that the enclosed mass continues to grow with radius.
+
+\textbf{Dark energy.} Observations indicate that cosmic expansion is
+accelerating. Dark energy names the component used to account for this
+acceleration in the standard cosmological model. Its physical nature
+remains an open question.
+\hfill\href{https://science.nasa.gov/universe/overview/}{NASA}
+
+\clearpage
+\subsection*{How do we find structure inside matter?}
+
+Three probes are particularly useful. Bound states reveal energy levels
+and binding energies. Decays reveal what a system can turn into.
+Scattering reveals structure through the angles and energies of incoming
+and outgoing particles.
+
+In the Geiger--Marsden experiment, positively charged alpha particles
+were directed at thin gold foil. Most passed through with little deflection.
+A few scattered through large angles, including backwards. Rutherford
+inferred that the atom's positive charge is concentrated in a small
+nucleus capable of exerting a large electric force during a close encounter.
+\hfill\href{https://www.aps.org/apsnews/2006/05/rutherford-discovery-atomic-nucleus}{APS}
+
+\begin{center}
+\begin{tikzpicture}
+  \fill[orange!18] (0,-1.0) rectangle (0.28,1.1);
+  \node[above] at (0.14,1.1) {Gold foil};
+  \fill[rust] (0.14,0) circle (2pt);
+  \draw[vector] (-4,0.78) -- (4.1,0.78);
+  \draw[vector] (-4,0.43) -- (-0.5,0.43) to[out=0,in=200] (3.9,1.3);
+  \draw[vector] (-4,0.11) -- (-0.8,0.11) to[out=0,in=20] (-1.9,-0.97);
+  \node[left,align=right] at (-4,0.44) {Incoming\\$\alpha$ particles};
+  \node[right] at (4.1,0.78) {Small deflection};
+  \node[left] at (-1.9,-0.97) {Rare backscatter};
+\end{tikzpicture}
+\diagramcaption{Representative alpha-particle paths. The dot marks a
+nucleus and the geometry is schematic.}
+\end{center}
+
+Deep-inelastic electron scattering at SLAC in the late 1960s revealed
+pointlike constituents inside the proton. The results supported the quark
+model. The proton has valence content $uud$, and the neutron $udd$.
+The up-type quarks ($u,c,t$) carry charge $+2e/3$ and the down-type
+quarks ($d,s,b$) carry $-e/3$, where $e$ is the positive elementary charge.
+Each antiquark carries the opposite electric charge of its partner.
+\hfill\href{https://www.nobelprize.org/uploads/2018/06/friedman-lecture.pdf}{Nobel lecture}
+
+\subsection*{Which force is most important?}
+
+The answer depends on the phenomenon you want to explain.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Interaction & Examples \\
+\midrule
+Gravity & Governs orbits and the formation of stars and galaxies. \\
+Electromagnetism & Binds electrons to nuclei, governs chemistry, and accounts for light. \\
+Strong & Binds quarks into protons and neutrons. Its residual interaction
+binds nucleons in nuclei despite electric repulsion between protons. \\
+Weak & Enables beta decay and the first step of the proton--proton chain
+that powers the Sun. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The Standard Model describes the electromagnetic, strong, and weak
+interactions. Gravity dominates the dynamics of many astronomical systems
+because its effects accumulate and bulk matter is nearly electrically neutral.
+\hfill\href{https://home.cern/science/physics/standard-model/}{CERN}
+
+\clearpage
+\section{Lecture 2. Vectors and Newtonian gravity}
+
+\subsection*{Scalars, vectors, and components}
+
+Mass $m$, temperature $T$, and density $\rho$ are scalars. Displacement,
+velocity, acceleration, force, and momentum are vectors. For example,
+a displacement of $3.0$ miles east specifies both a size and a direction.
+
+Choose an origin and orient the axes before assigning components.
+In two dimensions, $\vect a=a_x\unitvec i+a_y\unitvec j$, with
+$\unitvec i$ and $\unitvec j$ the unit vectors along the axes. Measuring
+$\theta$ from the positive $x$-axis toward $\vect a$ gives
+\[
+a_x=|\vect a|\cos\theta,\qquad a_y=|\vect a|\sin\theta,\qquad
+|\vect a|=\sqrt{a_x^2+a_y^2}.
+\]
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[axis] (-.4,0) -- (4.5,0) node[right] {$x$};
+  \draw[axis] (0,-.35) -- (0,2.7) node[above] {$y$};
+  \draw[guide] (0,2) -- (3.5,2) -- (3.5,0);
+  \draw[vector] (0,0) -- (3.5,2) node[above right] {$\vect a$};
+  \draw[teal,->] (0.85,0) arc[start angle=0,end angle=29.74,radius=0.85];
+  \node[teal] at (1.03,.25) {$\theta$};
+  \node[below] at (3.5,0) {$a_x$};
+  \node[left] at (0,2) {$a_y$};
+\end{tikzpicture}
+\diagramcaption{A vector and its projections onto the coordinate axes.
+The component signs follow from the direction of each projection.}
+\end{center}
+
+Add and subtract vectors component by component. Multiplication by a scalar
+$k$ scales each component and reverses the vector's direction when $k<0$.
+\[
+\vect a+\vect b=(a_x+b_x)\unitvec i+(a_y+b_y)\unitvec j,
+\qquad
+k\vect a=ka_x\unitvec i+ka_y\unitvec j.
+\]
+
+\subsection*{The dot product}
+
+The dot product produces a scalar. If $\alpha$ and $\beta$ give the
+directions of $\vect a$ and $\vect b$ from the $x$-axis, then
+\begin{align*}
+\vect a\cdot\vect b
+  &=a_xb_x+a_yb_y\\
+  &=|\vect a||\vect b|(\cos\alpha\cos\beta+\sin\alpha\sin\beta)\\
+  &=|\vect a||\vect b|\cos\theta,
+\end{align*}
+where $\theta$ is the angle between the vectors. In three dimensions, add
+$a_zb_z$ to the component sum. For two nonzero vectors, divide the dot
+product by the product of their magnitudes to find $\cos\theta$.
+Perpendicular vectors give zero. For a constant force,
+$W=\vect F\cdot\Delta\vect r$ picks out the force component
+parallel to the displacement and accounts for its sign.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.8cm]
+  \draw[guide] (2.1,1.55) -- (2.1,0);
+  \draw[vector] (0,0) -- (3.9,0) node[right] {$\vect a$};
+  \draw[vector] (0,0) -- (2.1,1.55) node[above right] {$\vect b$};
+  \draw[teal,->] (.85,0) to[out=90,in=-47] (.65,.48);
+  \node[teal] at (1.05,.35) {$\theta$};
+  \draw[teal,->,thick] (0,-.3) -- (2.1,-.3)
+    node[midway,below] {$|\vect b|\cos\theta$};
+\end{tikzpicture}
+\diagramcaption{The dot product multiplies $|\vect a|$ by the signed
+projection of $\vect b$ onto $\vect a$.}
+\end{center}
+
+\clearpage
+\subsection*{The cross product}
+
+The cross product produces a vector. For nonparallel vectors,
+$\vect a\times\vect b$ is perpendicular to their plane. Curl the fingers
+of your right hand from $\vect a$ toward $\vect b$ through their smaller
+angle. Your thumb points along $\vect a\times\vect b$.
+\begin{align*}
+|\vect a\times\vect b| &= |\vect a||\vect b|\sin\theta,\\
+\vect a\times\vect b &=
+(a_yb_z-a_zb_y)\unitvec i+
+(a_zb_x-a_xb_z)\unitvec j+
+(a_xb_y-a_yb_x)\unitvec k.
+\end{align*}
+
+\begin{center}
+\begin{tikzpicture}
+  \coordinate (O) at (0,0);
+  \fill[inkblue!9] (-1.3,-.65) -- (1.9,-.65) -- (2.85,.97) -- (-.35,.97) -- cycle;
+  \draw[vector] (O) -- (1.75,0) node[right] {$\vect a$};
+  \draw[vector] (O) -- (.85,.85) node[above right] {$\vect b$};
+  \draw[force] (O) -- (0,1.9) node[above] {$\vect a\times\vect b$};
+  \draw[teal,->] (.57,0) to[out=75,in=-38] (.32,.32);
+\end{tikzpicture}
+\diagramcaption{The cross product points normal to the shaded plane.
+Swapping the order of the vectors reverses the normal.}
+\end{center}
+
+The unit normal is $(\vect a\times\vect b)/|\vect a\times\vect b|$ when
+the cross product is nonzero. Parallel vectors give a zero cross product.
+Examples include torque $\vect\tau=\vect r\times\vect F$ and, later in
+this course, the direction of electromagnetic energy flow, $\vect E\times\vect B$.
+
+\subsection*{Newton's law of universal gravitation}
+
+For two point masses $m_1$ and $m_2$ separated by $r$, each exerts an
+attractive force on the other. Let $\unitvec r_{12}$ point from mass 1
+toward mass 2. Then
+\[
+\vect F_{2\leftarrow1}=-\frac{Gm_1m_2}{r^2}\unitvec r_{12},
+\qquad
+\vect F_{1\leftarrow2}=-\vect F_{2\leftarrow1},
+\qquad
+G\simeq 6.67\times10^{-11}\,\mathrm{N\,m^2/kg^2}.
+\]
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[<->,gray!80!black] (0,-.65) -- node[fill=white] {$r$} (7,-.65);
+  \draw[guide] (0,0) -- (0,-.65) (7,0) -- (7,-.65);
+  \draw[force] (0,0) -- (2.25,0) node[midway,above=4pt] {$\vect F_{1\leftarrow2}$};
+  \draw[force] (7,0) -- (4.75,0) node[midway,above=4pt] {$\vect F_{2\leftarrow1}$};
+  \filldraw[draw=inkblue,fill=inkblue!13] (0,0) circle (.24) (7,0) circle (.17);
+  \node[above=8pt] at (0,0) {$m_1$};
+  \node[above=8pt] at (7,0) {$m_2$};
+\end{tikzpicture}
+\diagramcaption{The forces are equal and opposite and act on different
+masses. The distance is measured between the masses' centers.}
+\end{center}
+
+Outside a spherically symmetric body, its gravitational force equals that
+of a point mass at its center. Near Earth's surface, set $r=R_E$ and
+equate $mg$ to $GM_E m/R_E^2$. The falling object's mass cancels:
+\[
+g=\frac{GM_E}{R_E^2}\simeq 9.8\,\mathrm{m/s^2}
+\quad (M_E\simeq5.97\times10^{24}\,\mathrm{kg},\quad
+R_E\simeq6.38\times10^6\,\mathrm{m}).
+\]
+
+\clearpage
+\subsection*{Work, gravitational potential energy, and escape speed}
+
+The work--energy theorem relates the net work to the change in kinetic
+energy, $\sum W=\Delta K$. For a variable force, the work is a line
+integral, $W=\int\vect F\cdot d\vect r$. For an outward radial launch,
+the displacement is outward while gravity points inward.
+
+\begin{center}
+\begin{tikzpicture}
+  \filldraw[draw=inkblue,fill=inkblue!9] (0,0) circle (.85);
+  \node[inkblue] at (0,-.25) {Earth};
+  \fill[inkblue] (0,0) circle (1.5pt);
+  \draw[<->,inkblue] (0,0.06) -- node[left] {$R_E$} (0,.84);
+  \draw[guide] (0,.86) -- (0,2.75);
+  \fill (0,1.55) circle (2.7pt) node[right=6pt] {$m$};
+  \draw[force] (0,1.5) -- (0,.97) node[right] {$\vect F_g$};
+  \draw[vector] (0,1.6) -- (0,2.64) node[right] {$d\vect r$};
+  \draw[<->,gray!80!black] (-1.5,0) -- node[left] {$r$} (-1.5,1.55);
+  \draw[guide] (-1.5,1.55) -- (-.1,1.55);
+\end{tikzpicture}
+\diagramcaption{The radial coordinate starts at Earth's center.
+Gravity does negative work on an outward-moving object.}
+\end{center}
+
+Using $U(\infty)=0$, the work by gravity and the change in gravitational
+potential energy from the surface to infinitely far away are
+\begin{align*}
+W_g(R_E\to\infty)
+  &= \int_{R_E}^{\infty}\left(-\frac{GM_E m}{r^2}\right)dr
+   = \left[\frac{GM_E m}{r}\right]_{R_E}^{\infty}
+   = -\frac{GM_E m}{R_E},\\
+\Delta U &= -W_g=+\frac{GM_E m}{R_E}.
+\end{align*}
+At an arbitrary radius outside Earth,
+\[
+U(r)=-\frac{GM_E m}{r}.
+\]
+The negative value reflects our choice of zero at infinity. Raising the
+object increases its potential energy. Near the surface, over heights
+small compared with $R_E$, the same expression gives
+$\Delta U\simeq mg\,\Delta h$.
+
+For the minimum escape speed, take the final speed to approach zero as
+$r$ tends to infinity. After launch, assume gravity is the only force
+and neglect Earth's rotation and other bodies. Then $K+U$ is conserved:
+\[
+\frac12 mv_{\mathrm{esc}}^2-\frac{GM_E m}{R_E}=0
+\qquad\Longrightarrow\qquad
+v_{\mathrm{esc}}=\sqrt{\frac{2GM_E}{R_E}}
+  \simeq 11.2\,\mathrm{km/s}.
+\]
+The projectile's mass cancels. Equivalently, escape requires an initial
+kinetic energy at least equal to the magnitude of its gravitational binding
+energy to Earth at launch.
+
+\clearpage
+\subsection*{Worked example. Jupiter, a newborn, and two nearby adults}
+
+How does Jupiter's gravitational pull on a newborn compare with the pull
+of the mother holding the baby close or an obstetrician holding the baby
+at arm's length? Approximate each adult as a point mass at the stated
+distance from the baby. The result for a nearby adult depends strongly
+on how the adult's mass is distributed and on the assumed separation.
+
+For a baby of mass $m_b$, the force magnitudes are $F_J=GM_Jm_b/r_J^2$
+and $F_A=GM_A m_b/r_A^2$. Their ratio is
+\[
+\frac{F_J}{F_A}=\frac{M_J}{M_A}\left(\frac{r_A}{r_J}\right)^2.
+\]
+Both $G$ and the baby's mass cancel. Use $m_b=3.5\,\mathrm{kg}$
+to compute the individual forces, and use the example's two representative
+Earth--Jupiter separations to compare the near and far cases.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Source & Mass ($\mathrm{kg}$) & Distance ($\mathrm{m}$) & Force ($\mathrm{N}$) \\
+\midrule
+Mother & $65$ & $0.20$ & $3.8\times10^{-7}$ \\
+Obstetrician & $80$ & $0.60$ & $5.2\times10^{-8}$ \\
+Jupiter, near & $1.898\times10^{27}$ & $6.28\times10^{11}$ & $1.1\times10^{-6}$ \\
+Jupiter, far & $1.898\times10^{27}$ & $9.28\times10^{11}$ & $5.1\times10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, the near-case ratio for the mother is
+\[
+\frac{F_{J,\mathrm{near}}}{F_M}=
+\frac{1.898\times10^{27}\,\mathrm{kg}}{65\,\mathrm{kg}}
+\left(\frac{0.20\,\mathrm{m}}{6.28\times10^{11}\,\mathrm{m}}\right)^2
+\simeq 3.0.
+\]
+Calculating from the input masses and distances before rounding yields
+Jupiter-to-mother ratios of $3.0$ and $1.4$ (near and far), and
+Jupiter-to-obstetrician ratios of $22$ and $9.9$. In these cases,
+Jupiter's large mass makes up for the long distance. For comparison,
+Earth's pull on the baby is $m_b g\simeq34\,\mathrm{N}$.
+
+\subsection*{Check your understanding}
+
+\begin{enumerate}
+  \item Gravity points downward while a thrown ball rises. What are the
+    signs of the work done by gravity and the change in $U$?
+  \item Two nonzero vectors have zero dot product. What is their angle,
+    and what is the magnitude of their cross product?
+  \item What escape speed would a spherical planet have if it had
+    Earth's mass and twice Earth's radius?
+\end{enumerate}
+
+{\small \textbf{Answers.} (1) $W_g<0$ and $\Delta U>0$.
+(2) $90^\circ$ and $|\vect a||\vect b|$.
+(3) $11.2/\sqrt{2}\simeq7.9\,\mathrm{km/s}$.}
+
+\vfill
+{\small\textbf{Course sources.} \textit{FirstLecture.pptx}
+(Lecture 1), \textit{Lecture2.pdf} (handwritten vector and gravity
+derivations), \textit{Most Important Force in the Universe}
+(interaction comparison), and the two Jupiter--baby worked examples
+in the Week 1 folder.}

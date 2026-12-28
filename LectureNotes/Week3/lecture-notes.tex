@@ -1,0 +1,440 @@
+% Included from ../phys202-week3.tex through the shared course template.
+\tikzset{
+  positive charge/.style={circle,draw=rust,fill=rust!10,text=rust,
+    minimum size=6mm,inner sep=0pt},
+  negative charge/.style={circle,draw=inkblue,fill=inkblue!10,text=inkblue,
+    minimum size=6mm,inner sep=0pt},
+  field/.style={->,thick,teal}
+}
+
+{\sffamily\color{inkblue}\large Week 3}\par
+{\sffamily\bfseries\LARGE Electric Charge, Forces, and Fields}\par
+\vspace{4pt}
+
+\section{Lecture 5. Electric forces and the field model}
+
+\subsection*{Charge and Coulomb's law}
+
+Electric charge has a sign and is measured in coulombs ($\mathrm C$).
+A proton has charge $+e$ and an electron has charge $-e$, where
+$e\simeq1.602\times10^{-19}\,\mathrm C$. We often use $Q$ for a source
+charge and $q$ for a test charge. For scale, a net charge of
+$+36.4\,\mu\mathrm C$ corresponds to a deficit of about
+$(36.4\times10^{-6}\,\mathrm C)/e=2.27\times10^{14}$ electrons.
+
+Let $\unitvec r_{12}$ point from point charge $q_1$ to point charge $q_2$.
+In vacuum, the force exerted by $q_1$ on $q_2$ is
+\[
+\vect F_{2\leftarrow1}=k_e\frac{q_1q_2}{r^2}\unitvec r_{12},
+\qquad
+|\vect F_{2\leftarrow1}|=k_e\frac{|q_1q_2|}{r^2},
+\qquad
+k_e\simeq8.99\times10^9\,\mathrm{N\,m^2/C^2}.
+\]
+Like charges repel and unlike charges attract. The two forces are
+equal and opposite and act on different charges.
+
+\begin{center}
+\begin{tikzpicture}[x=.95cm]
+  \node[positive charge] (A) at (0,0) {$+$};
+  \node[positive charge] (B) at (2.3,0) {$+$};
+  \node[negative charge] (C) at (4.5,0) {$-$};
+  \node[negative charge] (D) at (6.8,0) {$-$};
+  \node[positive charge] (E) at (9,0) {$+$};
+  \node[negative charge] (F) at (11.3,0) {$-$};
+  \draw[force] (A.west) -- ++(-.75,0);
+  \draw[force] (B.east) -- ++(.75,0);
+  \draw[force] (C.west) -- ++(-.75,0);
+  \draw[force] (D.east) -- ++(.75,0);
+  \draw[force] (E.east) -- ++(.75,0);
+  \draw[force] (F.west) -- ++(-.75,0);
+  \node[below] at (1.15,-.4) {Repulsion};
+  \node[below] at (5.65,-.4) {Repulsion};
+  \node[below] at (10.15,-.4) {Attraction};
+\end{tikzpicture}
+\diagramcaption{Force pairs for like and unlike charges. The arrows
+show the forces on the charges.}
+\end{center}
+
+\subsection*{Example. Electric force and gravity in hydrogen}
+
+Compare the magnitudes of the proton--electron forces at the length
+scale $r=0.529\times10^{-10}\,\mathrm m$. Use
+$m_p\simeq1.67\times10^{-27}\,\mathrm{kg}$ and
+$m_e\simeq9.11\times10^{-31}\,\mathrm{kg}$.
+\begin{align*}
+F_E &= \frac{k_e e^2}{r^2}\simeq8.24\times10^{-8}\,\mathrm N,\\
+F_g &= \frac{Gm_pm_e}{r^2}\simeq3.63\times10^{-47}\,\mathrm N,\\
+\frac{F_E}{F_g} &= \frac{k_e e^2}{Gm_pm_e}\simeq2.27\times10^{39}.
+\end{align*}
+Both forces are attractive. Both obey the same inverse-square law, so
+the separation cancels in their ratio. The comparison explains why
+gravity is negligible in the following atomic-scale examples.
+
+\clearpage
+\subsection*{From force to field}
+
+In Week 2, the gravitational field $\vect g$ was the gravitational
+force per unit mass. The electric field is the electric force per unit
+positive test charge:
+\[
+\vect E(\vect r)=\frac{\vect F_E(\vect r)}{q_0}
+\quad\text{for a small positive test charge }q_0.
+\]
+The test charge should be small enough to leave the source distribution
+essentially unchanged. Once the field is known, the force on a charge $q$
+is $\vect F_E=q\vect E$. A positive charge accelerates along the field
+if the electric force is the only force. A negative one accelerates
+against it. The field is measured in $\mathrm{N/C}$.
+
+For a point source $Q$, with $\unitvec r$ directed from the source to
+the observation point,
+\[
+\vect E=k_e\frac{Q}{r^2}\unitvec r.
+\]
+The source determines the field. The charge placed in the field determines
+how large its own force is and whether that force follows the field direction.
+
+\begin{center}
+\begin{tikzpicture}
+  \foreach \theta in {0,45,...,315} {
+    \draw[field] ({.33*cos(\theta)},{.33*sin(\theta)})
+      -- ({1.43*cos(\theta)},{1.43*sin(\theta)});
+    \draw[field] ({5.1+1.43*cos(\theta)},{1.43*sin(\theta)})
+      -- ({5.1+.33*cos(\theta)},{.33*sin(\theta)});
+  }
+  \node[positive charge] at (0,0) {$+$};
+  \node[negative charge] at (5.1,0) {$-$};
+  \node[below] at (0,-1.55) {Positive source};
+  \node[below] at (5.1,-1.55) {Negative source};
+\end{tikzpicture}
+\diagramcaption{Fields of two isolated point charges, shown separately.
+The arrows point in the direction a positive test charge would be pushed.}
+\end{center}
+
+\subsection*{Parallel plates and the battery}
+
+A battery uses chemical energy to maintain a potential difference.
+With its terminals connected to two conducting plates, electrons are
+removed from the plate connected to the positive terminal and delivered
+to the plate connected to the negative terminal. The electric field
+between the plates is approximately uniform away from the edges when
+the gap is small compared with the plate dimensions.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[rust,very thick] (-2.9,.88) -- (2.9,.88);
+  \draw[inkblue,very thick] (-2.9,-.88) -- (2.9,-.88);
+  \foreach \x in {-2.5,-1.5,-.5,.5,1.5,2.5} {
+    \node[above,rust] at (\x,.88) {$+$};
+    \node[below,inkblue] at (\x,-.88) {$-$};
+    \draw[field] (\x,.76) -- (\x,-.74);
+  }
+  \draw[teal,thick,->] (-2.81,.77) to[out=155,in=205] (-2.81,-.77);
+  \draw[gray!80!black] (2.9,.88) -- (4.05,.88) -- (4.05,.16);
+  \draw[gray!80!black] (2.9,-.88) -- (4.05,-.88) -- (4.05,-.16);
+  \draw[thick] (3.71,.16) -- (4.39,.16);
+  \draw[thick] (3.85,-.16) -- (4.25,-.16);
+  \node[right] at (4.47,0) {Battery};
+\end{tikzpicture}
+\diagramcaption{The field points from the positive plate to the
+negative plate. The curved line illustrates fringing near an edge.}
+\end{center}
+
+\clearpage
+\subsection*{Superposition. Add the fields as vectors}
+
+At a point $P$, calculate the field from each source with the other
+sources set aside, then add the vectors:
+\[
+\vect E(P)=\sum_i \vect E_i(P),
+\qquad
+\vect F_E(P)=q\vect E(P)=\sum_i q\vect E_i(P).
+\]
+For point sources, choose axes and draw the direction of each field
+first. Calculate its magnitude from the source-to-point distance, resolve
+into components, then add signed components.
+
+\textbf{Example.} Place $+q_1$ at $(-a,0)$, $+q_2$ at $(a,0)$, and the
+observation point at $P=(0,b)$, with $q_1,q_2>0$ and $b>0$.
+Both sources are at distance $d=\sqrt{a^2+b^2}$ from $P$.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[axis] (-3.6,0) -- (3.6,0) node[right] {$x$};
+  \draw[axis] (0,-.28) -- (0,4.2) node[right] {$y$};
+  \coordinate (P) at (0,1.75);
+  \draw[guide] (-2.55,0) -- node[above left] {$d$} (P) -- (2.55,0);
+  \node[positive charge] at (-2.55,0) {$+$};
+  \node[positive charge] at (2.55,0) {$+$};
+  \node[below=10pt] at (-2.55,0) {$q_1$};
+  \node[below=10pt] at (2.55,0) {$q_2$};
+  \node[left] at (0,.95) {$b$};
+  \node[below] at (-1.24,0) {$a$};
+  \node[below] at (1.24,0) {$a$};
+  \draw[field] (P) -- (1.6,2.85) node[above right] {$\vect E_1$};
+  \draw[field] (P) -- (-1.6,2.85) node[above left] {$\vect E_2$};
+  \draw[vector] (P) -- (0,3.95) node[left] {$\vect E_{\mathrm{net}}$};
+  \fill (P) circle (2pt) node[below right] {$P$};
+\end{tikzpicture}
+\diagramcaption{Field contributions at a point on the perpendicular
+bisector. The blue resultant is drawn for equal source charges.}
+\end{center}
+
+The left source contributes along $(a,b)$ and the right source along
+$(-a,b)$. Dividing these displacement vectors by $d$ gives their directions:
+\begin{align*}
+\vect E_1&=\frac{k_e q_1}{d^3}(a\unitvec i+b\unitvec j),&
+\vect E_2&=\frac{k_e q_2}{d^3}(-a\unitvec i+b\unitvec j),\\
+\vect E_{\mathrm{net}}&=
+\frac{k_e}{(a^2+b^2)^{3/2}}\big[a(q_1-q_2)\unitvec i+b(q_1+q_2)\unitvec j\big].
+\end{align*}
+When $q_1=q_2=Q$, the horizontal components cancel and the vertical
+components add. The result is
+\[
+\vect E_{\mathrm{net}}=
+\frac{2k_e Qb}{(a^2+b^2)^{3/2}}\unitvec j.
+\]
+The same symmetry argument appeared in Week 2 for two masses. Here positive
+sources push a positive test charge away, so the field points upward
+above their midpoint.
+
+\clearpage
+\section{Lecture 6. Assignment 2 examples}
+
+\subsection*{Question 1. Change the separation}
+
+Charge $A$ is left of $B$. At $r_1=13.5\,\mathrm{mm}$, the electric
+force on $B$ is $2.45\,\mu\mathrm N$ to the right. The repulsion
+establishes that the charges have the same sign. Newton's third law
+gives a $2.45\,\mu\mathrm N$ force on $A$ to the left. When their
+separation increases to $r_2=17.9\,\mathrm{mm}$, the product of the
+charges stays fixed and $F_1r_1^2=F_2r_2^2$:
+\[
+F_2=(2.45\,\mu\mathrm N)\left(\frac{13.5}{17.9}\right)^2
+\simeq1.39\,\mu\mathrm N.
+\]
+The new force on $A$ is still leftward, and the force on $B$ is rightward.
+The initial diagram gives $13.5\,\mathrm{mm}$. The handwritten
+substitution shows $13.7\,\mathrm{mm}$, which would give
+$1.44\,\mu\mathrm N$.
+
+\subsection*{Question 2(c). Balance gravity and electric repulsion}
+
+For identical positive particles of charge $q_p$ and mass $m_p$,
+the electric force is outward and gravity is inward. In the
+hypothetical case where the two magnitudes balance,
+\[
+\frac{k_e q_p^2}{r^2}=\frac{Gm_p^2}{r^2}
+\quad\Longrightarrow\quad
+\frac{q_p}{m_p}=\sqrt{\frac{G}{k_e}}
+\simeq8.61\times10^{-11}\,\mathrm{C/kg}.
+\]
+Since both forces scale as $1/r^2$, the balance would hold at every
+separation in this model.
+
+\subsection*{Question 4. Find the zero-field point between two charges}
+
+Place positive charges $nq$ and $q$ at $x=0$ and $x=d$, respectively.
+The fields oppose between the sources. Equate the magnitudes at the
+cancellation point, where $0<x<d$:
+\[
+\frac{k_e nq}{x^2}=\frac{k_e q}{(d-x)^2}
+\quad\Longrightarrow\quad
+\frac{x}{\sqrt n}=d-x
+\quad\Longrightarrow\quad
+\frac{x}{d}=\frac{\sqrt n}{1+\sqrt n}.
+\]
+When $n=12$, the zero is at $x\simeq0.776d$ from the larger charge,
+closer to the smaller charge.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[axis] (-.5,0) -- (8.9,0) node[right] {$x$};
+  \node[positive charge] (A) at (0,0) {$+$};
+  \node[positive charge] (B) at (8,0) {$+$};
+  \node[above=8pt] at (A) {$nq$};
+  \node[above=8pt] at (B) {$q$};
+  \fill (6.21,0) circle (2pt);
+  \draw[field] (6.21,.25) -- (7.23,.25) node[above] {$\vect E_1$};
+  \draw[field] (6.21,.25) -- (5.19,.25) node[above] {$\vect E_2$};
+  \draw[<->,gray] (0,-.57) -- node[fill=white] {$x$} (6.21,-.57);
+  \draw[<->,gray] (6.21,-.57) -- node[fill=white] {$d-x$} (8,-.57);
+\end{tikzpicture}
+\diagramcaption{At the zero-field point, the field from each positive
+source points away from its own charge.}
+\end{center}
+
+\clearpage
+\subsection*{Question 5. Speed in a classical circular hydrogen model}
+
+Treat the proton as stationary and suppose the electron travels in
+a circle of radius $r=0.529\times10^{-10}\,\mathrm m$. The electric
+attraction supplies the centripetal force:
+\[
+\frac{k_e e^2}{r^2}=\frac{m_ev^2}{r}
+\qquad\Longrightarrow\qquad
+v=\sqrt{\frac{k_e e^2}{m_e r}}
+\simeq2.19\times10^6\,\mathrm{m/s}\simeq0.0073c.
+\]
+Here $c$ is the speed of light. The electron mass stays in the formula.
+This speed is a scale from the classical model. In quantum mechanics,
+the hydrogen ground state is described by a wavefunction.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[guide] (0,0) circle (1.22);
+  \node[positive charge] at (0,0) {$+$};
+  \node[negative charge] (el) at ({1.22*cos(36)},{1.22*sin(36)}) {$-$};
+  \draw[force] (el.216) -- (.34,.245);
+  \node[rust] at (1.02,.24) {$\vect F_E$};
+  \draw[vector] (el.126) -- ++(126:.92) node[above] {$\vect v$};
+\end{tikzpicture}
+\diagramcaption{The electric force on the electron is radial and its
+instantaneous velocity is tangential in the circular model.}
+\end{center}
+
+\subsection*{Question 6. Infer a source charge from the field}
+
+A charge $+Q$ lies a distance $a$ to the left of $P$, and an unknown
+signed charge $q$ lies a distance $3a$ to the right. The measured
+\emph{magnitude} of the net field at $P$ is twice the magnitude of the
+field from $Q$ alone. With rightward positive,
+\[
+E_x(P)=\frac{k_eQ}{a^2}-\frac{k_e q}{9a^2}.
+\]
+The minus sign reflects that $P$ is left of $q$. Determine both
+solutions by imposing $E_x=\pm2k_eQ/a^2$:
+\[
+1-\frac{q}{9Q}=+2\quad\Longrightarrow\quad q=-9Q,qquad
+1-\frac{q}{9Q}=-2\quad\Longrightarrow\quad q=+27Q.
+\]
+A negative right-hand charge reinforces the field from $Q$ at $P$.
+A sufficiently large positive right-hand charge reverses the net field.
+If its direction is given, only the corresponding solution applies.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[axis] (-.35,0) -- (8.2,0) node[right] {$x$};
+  \node[positive charge] (L) at (0,0) {$+$};
+  \node[above=8pt] at (L) {$Q$};
+  \fill[teal] (1.85,0) circle (2.5pt) node[above=8pt] {$P$};
+  \fill[gray!75!black] (7.4,0) circle (3pt) node[above] {$q$};
+  \draw[<->,gray] (0,-.54) -- node[fill=white] {$a$} (1.85,-.54);
+  \draw[<->,gray] (1.85,-.54) -- node[fill=white] {$3a$} (7.4,-.54);
+\end{tikzpicture}
+\diagramcaption{Question 6 geometry. The field direction at $P$
+due to the right-hand source depends on its sign.}
+\end{center}
+
+\clearpage
+\subsection*{Question 8. Far field of an electric dipole}
+
+Place $-q$ at $x=-a$ and $+q$ at $x=a$, where $q>0$.
+The pair has zero net charge and separation $2a$. On the axis to the
+right of both sources ($x>a$), the closer positive charge produces the
+larger field, so the net field points right:
+\[
+\vect E(x)=k_e q\left[\frac{1}{(x-a)^2}-\frac{1}{(x+a)^2}\right]\unitvec i.
+\]
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[axis] (-2.8,0) -- (6,0) node[right] {$x$};
+  \node[negative charge] (N) at (-1.5,0) {$-$};
+  \node[positive charge] (S) at (1.5,0) {$+$};
+  \node[above=8pt] at (N) {$-q$};
+  \node[above=8pt] at (S) {$+q$};
+  \draw[gray] (0,.08) -- (0,-.12) node[below] {$0$};
+  \fill (4.25,0) circle (2pt) node[below] {$P$};
+  \draw[field] (4.25,.35) -- (3.43,.35) node[above left] {$\vect E_-$};
+  \draw[field] (4.25,.35) -- (5.62,.35) node[above] {$\vect E_+$};
+  \draw[<->,gray] (-1.5,-.62) -- node[fill=white] {$a$} (0,-.62);
+  \draw[<->,gray] (0,-.62) -- node[fill=white] {$a$} (1.5,-.62);
+  \draw[<->,gray] (0,-1.08) -- node[fill=white] {$x$} (4.25,-1.08);
+\end{tikzpicture}
+\diagramcaption{The two fields at $P$ point in opposite directions.
+The positive source is closer by a distance $2a$.}
+\end{center}
+
+For $x\gg a$, use the first-order binomial approximation
+$(1+u)^{-2}\simeq1-2u$ for $|u|\ll1$:
+\begin{align*}
+\frac{1}{(x-a)^2}&=\frac{1}{x^2}\left(1-\frac{a}{x}\right)^{-2}
+\simeq\frac{1}{x^2}\left(1+\frac{2a}{x}\right),\\
+\frac{1}{(x+a)^2}&=\frac{1}{x^2}\left(1+\frac{a}{x}\right)^{-2}
+\simeq\frac{1}{x^2}\left(1-\frac{2a}{x}\right).
+\end{align*}
+The two $1/x^2$ terms cancel, leaving the leading dipole field:
+\[
+\boxed{\vect E(x)\simeq\frac{4k_eqa}{x^3}\unitvec i
+=\frac{2k_e\vect p}{x^3},\qquad \vect p=2qa\unitvec i.}
+\]
+The dipole moment $\vect p$ points from the negative charge to the
+positive charge. Combining the fractions exactly gives
+$E_x=4k_e qax/(x^2-a^2)^2$, which has the same large-$x$ limit.
+
+\textbf{Physical interpretation.} From far away, the leading
+point-charge terms are almost identical in magnitude and opposite in
+direction. This cancellation is why an electric dipole field drops
+as $1/x^3$. A neutral atom also has no net-charge term at large
+distances. A permanent dipole term requires separated charge centers.
+
+\clearpage
+\subsection*{Question 9. Read the signs and relative sizes from field lines}
+
+Electric field lines point along $\vect E$ and never cross at points
+where the field is nonzero. They originate on positive charge or at
+infinity, and end on negative charge or at infinity. Their number is a
+drawing convention. If the same number of lines per unit charge is
+used throughout a diagram, counting starts and ends gives charge ratios.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.08]
+  % Three nested curves on each side terminate on the negative charge.
+  \foreach \departure/\arrival/\reach in {-55/55/1.0,-28/28/1.55,0/0/2.12} {
+    \foreach \side in {1,-1} {
+      \begin{scope}[xscale=\side]
+        \draw[field] ({.30*cos(\departure)},{1.20+.30*sin(\departure)})
+        .. controls (\reach,.72) and (\reach,-1.12) ..
+        ({.30*cos(\arrival)},{-1.6+.30*sin(\arrival)});
+      \end{scope}
+    }
+  }
+  % Twelve other lines leave the drawing, representing lines to infinity.
+  \foreach \theta in {22.5,34.8,47,59.3,71.6,83.9,96.1,108.4,120.7,133,145.2,157.5}
+    \draw[field] ({.32*cos(\theta)},{1.20+.32*sin(\theta)})
+      -- ({2.02*cos(\theta)},{1.20+1.65*sin(\theta)});
+  \node[positive charge] at (0,1.2) {$+$};
+  \node[negative charge] at (0,-1.6) {$-$};
+  \node[right=7pt] at (.38,1.3) {$q_2$};
+  \node[below=6pt] at (0,-1.9) {$q_1$};
+\end{tikzpicture}
+\diagramcaption{Schematic field lines for unequal opposite charges.
+Six lines from $q_2$ terminate on $q_1$ and twelve leave the diagram.}
+\end{center}
+
+Field lines enter $q_1$, so $q_1<0$. Lines leave $q_2$, so $q_2>0$.
+Six end on $q_1$ and eighteen leave $q_2$. Consequently
+\[
+\frac{|q_1|}{|q_2|}=\frac6{18}=\frac13,
+\qquad\boxed{\frac{q_1}{q_2}=-\frac13.}
+\]
+The twelve remaining lines represent the excess positive charge.
+
+\subsection*{Check your understanding}
+
+\begin{enumerate}
+  \item At a given point, an electron is replaced by a proton. How do
+    the electric field and the electric force on the particle change?
+  \item A test charge moves along the dipole axis from $x$ to $2x$,
+    with $x\gg a$. By what factor does the field magnitude change?
+\end{enumerate}
+{\small\textbf{Answers.} (1) The field from the source charges is unchanged.
+The force reverses direction and keeps the same magnitude.
+(2) The magnitude becomes about $1/8$ as large.}
+
+\vfill
+{\small\textbf{Course sources.} \textit{Electricity.pdf}
+(Coulomb's law and the electric field) and \textit{More Electricity.pdf}
+(Assignment 2, Questions 1, 2(c), 4--6, 8, and 9).}

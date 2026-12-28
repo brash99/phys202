@@ -1,0 +1,402 @@
+% Included from ../phys202-week2.tex through the shared course template.
+{\sffamily\color{inkblue}\large Week 2}\par
+{\sffamily\bfseries\LARGE Gravitational Fields and Orbits}\par
+\vspace{4pt}
+
+\section{Lecture 3. From gravitational forces to orbits}
+
+\subsection*{Newton's law and superposition}
+
+For two point masses separated by a distance $r$, the force magnitude is
+$Gm_1m_2/r^2$, where $G\simeq 6.67\times10^{-11}\,\mathrm{N\,m^2/kg^2}$.
+Each force points toward its source. Newton's third law pairs the force of
+mass 1 on mass 2 with an equal and opposite force of mass 2 on mass 1.
+To find the net force on one body, add the forces acting on that body.
+
+\textbf{Jupiter and a newborn.}
+Approximate the Earth and Jupiter orbits as coplanar circles with radii
+$1.50\times10^{11}$ and $7.78\times10^{11}\,\mathrm m$. At the alignment with
+Earth between the Sun and Jupiter, the Earth--Jupiter distance in this
+model is their difference, $6.28\times10^{11}\,\mathrm m$. Using
+$m_b=3.2\,\mathrm{kg}$ and $M_J=1.90\times10^{27}\,\mathrm{kg}$ gives
+$F_J\simeq1.03\times10^{-6}\,\mathrm N$. Approximating an
+$81.7\,\mathrm{kg}$ doctor as a point mass only $0.10\,\mathrm m$ from the
+baby gives $F_D\simeq1.74\times10^{-6}\,\mathrm N$. This comparison is
+sensitive to the assumed doctor--baby separation. At $0.60\,\mathrm m$ the
+same point-mass model gives a doctor force 36 times smaller, consistent
+with the ordering in the Week 1 arm's-length example.
+
+\subsection*{Assignment 1, Question 2. Net force in two dimensions}
+
+Place $m_3$ at the origin, $m_2$ at $(-a,0)$, and $m_1$ at $(0,b)$.
+Draw the pull of each source on $m_3$, then add the components.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[axis] (-3.9,0) -- (2.5,0) node[right] {$x$};
+  \draw[axis] (0,-.65) -- (0,2.65) node[above] {$y$};
+  \fill[inkblue] (-3.25,0) circle (3pt) node[above] {$m_2$};
+  \fill[inkblue] (0,2.15) circle (3pt) node[right] {$m_1$};
+  \fill[teal] (0,0) circle (3pt) node[below right] {$m_3$};
+  \draw[force] (-.08,0) -- (-1.65,0)
+    node[midway,above] {$\vect F_{3\leftarrow2}$};
+  \draw[force] (0,.08) -- (0,1.35)
+    node[midway,right] {$\vect F_{3\leftarrow1}$};
+  \draw[<->,gray] (-3.25,-.45) -- node[fill=white] {$a$} (0,-.45);
+  \draw[<->,gray] (.65,0) -- node[fill=white] {$b$} (.65,2.15);
+\end{tikzpicture}
+\diagramcaption{The two forces acting on $m_3$ point toward their respective sources.}
+\end{center}
+
+\[
+\vect F_{\mathrm{net\ on}\,3}
+=-\frac{Gm_2m_3}{a^2}\unitvec i
+ +\frac{Gm_1m_3}{b^2}\unitvec j.
+\]
+The two components belong to separate interactions. For example, the
+Newton's third-law partner of the leftward force acts on $m_2$ and
+points rightward.
+
+\clearpage
+\subsection*{The gravitational field}
+
+The gravitational field at a point is the force per unit test mass,
+$\vect g=\vect F_g/m$. Its units $\mathrm{N/kg}$ are equivalent to
+$\mathrm{m/s^2}$. When gravity is the only force on the test mass,
+$\vect a=\vect g$. Outside a spherical mass $M$,
+\[
+\vect g(r)=-\frac{GM}{r^2}\unitvec r,
+\]
+where $\unitvec r$ points away from the center. Fields from multiple
+sources add as vectors.
+
+\subsection*{Assignment 1, Question 3. A meteoroid above Earth}
+
+The meteoroid is at altitude $2.5R_E$. Its distance from Earth's center
+is $R_E+2.5R_E=3.5R_E$. The acceleration is toward Earth's center with magnitude
+\[
+g(3.5R_E)=\frac{GM_E}{(3.5R_E)^2}
+=\frac{g(R_E)}{3.5^2}\simeq 0.80\,\mathrm{m/s^2}.
+\]
+
+\subsection*{Assignment 1, Question 4. Two planets with the same surface gravity}
+
+Suppose a planet has radius $R_V=0.65R_E$ and the same surface gravity
+as Earth. Equating $GM_V/R_V^2$ to $GM_E/R_E^2$ gives
+\[
+\frac{M_V}{M_E}=(0.65)^2\simeq0.42,\qquad
+\frac{\rho_V}{\rho_E}=\frac{M_V}{M_E}\left(\frac{R_E}{R_V}\right)^3
+=\frac{1}{0.65}\simeq1.54.
+\]
+Here $\rho$ is mean density, $M/(4\pi R^3/3)$. The values are the
+assumptions of the idealized Venus--Earth comparison in the lecture.
+
+\subsection*{Assignment 1, Question 7. Field of two equal source masses}
+
+Put equal masses $M$ at $(0,\pm a)$ and evaluate the field at $(r,0)$,
+with $r>0$. Both masses are at distance $d=\sqrt{a^2+r^2}$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.7cm]
+  \draw[axis] (-.1,0) -- (4.9,0) node[right] {$x$};
+  \draw[axis] (0,-1.6) -- (0,1.85) node[above] {$y$};
+  \draw[guide] (0,1.3) -- node[above,sloped] {$d$} (4,0) -- (0,-1.3);
+  \fill[inkblue] (0,1.3) circle (3pt) node[left] {$M$} node[above right] {$(0,a)$};
+  \fill[inkblue] (0,-1.3) circle (3pt) node[left] {$M$} node[below right] {$(0,-a)$};
+  \draw[force] (4,0) -- (2.5,.4875) node[above right] {$\vect g_+$};
+  \draw[force] (4,0) -- (2.5,-.4875) node[below right] {$\vect g_-$};
+  \fill[teal] (4,0) circle (3pt) node[below right] {$(r,0)$};
+\end{tikzpicture}
+\diagramcaption{The vertical components cancel. Both horizontal components point left.}
+\end{center}
+
+Each field has magnitude $GM/d^2$ and a horizontal projection with
+magnitude $(GM/d^2)(r/d)$. Thus
+\[
+\boxed{\vect g(r,0)=-\frac{2GMr}{(a^2+r^2)^{3/2}}\unitvec i.}
+\]
+The field vanishes at the midpoint. Far from the pair, $r\gg a$,
+it approaches the field of a single mass $2M$.
+
+\clearpage
+\subsection*{Kepler's first law. The shape of an orbit}
+
+A bound orbit with nonzero angular momentum in the Newtonian point-mass
+model is an ellipse, with the central body at one focus. A circle is the
+special case in which the two foci coincide. In coordinates $(x',y')$
+centered on the ellipse,
+\[
+\frac{x'^2}{a^2}+\frac{y'^2}{b^2}=1,\qquad
+d_1+d_2=2a,\qquad
+e=\frac{c}{a}=\sqrt{1-\frac{b^2}{a^2}}.
+\]
+Here $a$ and $b$ are the semimajor and semiminor axes, $c$ is the
+center-to-focus distance, and $d_1,d_2$ are distances from any point on the
+ellipse to the two foci.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[inkblue,thick] (0,0) ellipse (3.2 and 1.8);
+  \draw[guide] (-3.4,0) -- (3.4,0);
+  \draw[guide] (0,-1.8) -- (0,1.8);
+  \coordinate (S) at (-2.646,0);
+  \coordinate (F) at (2.646,0);
+  \coordinate (P) at ({3.2*cos(56)},{1.8*sin(56)});
+  \draw[vector] (S) -- node[midway,above,sloped] {$r=d_1$} (P);
+  \draw[teal,thick] (P) -- node[midway,right] {$d_2$} (F);
+  \draw[rust,->] ([shift={(180:0.4)}]S) arc[start angle=180,end angle=19,radius=.4];
+  \node[rust] at (-2.54,.55) {$f$};
+  \fill[rust] (S) circle (3pt) node[below right] {Sun};
+  \fill[teal] (F) circle (2pt) node[below] {Second focus};
+  \fill[inkblue] (P) circle (2.2pt) node[above right] {Orbiter};
+  \fill[inkblue] (0,0) circle (1.6pt) node[below] {Center};
+  \node[left] at (-3.29,0) {Perihelion};
+  \node[right] at (3.29,0) {Aphelion};
+  \draw[<->,gray] (0,-2.04) -- node[fill=white] {$a$} (3.2,-2.04);
+\end{tikzpicture}
+\diagramcaption{The origin for the orbital radius $r$ is the Sun.
+The angle $f$ is measured from perihelion, the nearest point to the Sun.}
+\end{center}
+
+With this angle convention, the focus-centered polar equation is
+\[
+r(f)=\frac{p}{1+e\cos f},\qquad
+r_{\min}=\frac{p}{1+e}=a(1-e),\qquad
+r_{\max}=\frac{p}{1-e}=a(1+e).
+\]
+Adding the two extreme radii gives $2a=2p/(1-e^2)$, so
+$p=a(1-e^2)$. A reference direction toward aphelion gives the equivalent
+form with a minus sign before $e\cos f$.
+
+\textbf{Connection to Newtonian dynamics.}
+Let $\mu=GM$ for a central mass $M$ much heavier than the orbiter. The
+specific energy $\varepsilon=E/m=v^2/2-\mu/r$ and specific angular
+momentum $\ell=|\vect r\times\vect v|$ are constant. For $\ell\ne0$,
+the radial equation with $u=1/r$ becomes
+$u''+u=\mu/\ell^2$, where primes denote derivatives with respect to $f$.
+Its solution $u=(\mu/\ell^2)(1+e\cos f)$ gives
+$p=\ell^2/\mu$. Substituting the solution into the energy equation gives
+$e^2=1+2\varepsilon\ell^2/\mu^2$. A bound orbit has
+$\varepsilon<0$ and $0\le e<1$.
+
+\clearpage
+\subsection*{Kepler's second law. Equal areas in equal times}
+
+The force points along the radius from the Sun, so its torque about the
+Sun is zero. Angular momentum is conserved:
+\[
+\vect\tau=\vect r\times\vect F=0,\qquad
+L=m r v_{\perp}=m r^2\dot f=\text{constant}.
+\]
+Here $v_{\perp}$ is the component of velocity perpendicular to the
+radius. In a short time, the radius sweeps through angle $df$ and
+covers area $dA=\tfrac12 r^2\,df$. Thus
+\[
+\frac{dA}{dt}=\frac{L}{2m}=\frac{\ell}{2}.
+\]
+The angular motion is faster at smaller radius. At perihelion and
+aphelion the velocity is entirely transverse, so
+$r_{\min}v_{\mathrm{peri}}=r_{\max}v_{\mathrm{aphe}}$.
+
+\begin{center}
+\begin{tikzpicture}
+  % The endpoint angles satisfy equal swept area about the left focus.
+  \coordinate (S) at (-2.146,0);
+  \fill[rust!23] (S) -- ({2.8*cos(145)},{1.8*sin(145)})
+    arc[start angle=145,end angle=215,x radius=2.8,y radius=1.8] -- cycle;
+  \fill[teal!23] (S) -- ({2.8*cos(-5.568)},{1.8*sin(-5.568)})
+    arc[start angle=-5.568,end angle=5.568,x radius=2.8,y radius=1.8] -- cycle;
+  \draw[inkblue,thick] (0,0) ellipse (2.8 and 1.8);
+  \fill[rust] (S) circle (2.5pt) node[below right=2pt] {Sun};
+  \node[rust,left] at (-2.83,0) {$A_1$};
+  \node[teal] at (1.53,0) {$A_2$};
+\end{tikzpicture}
+\diagramcaption{Equal time intervals near perihelion and aphelion sweep
+equal areas, $A_1=A_2$. The arc near the Sun is longer.}
+\end{center}
+
+\subsection*{Kepler's third law. Period and semimajor axis}
+
+For a circular orbit of radius $a$, $v=2\pi a/T$ and gravity supplies
+the centripetal acceleration:
+\[
+\frac{GM}{a^2}=\frac{v^2}{a}
+\qquad\Longrightarrow\qquad
+\frac{a^3}{T^2}=\frac{GM}{4\pi^2}.
+\]
+The same result holds for an ellipse. Divide the area $\pi ab$ by the
+constant area rate $\ell/2$ to get $T=2\pi ab/\ell$. Then use
+$\ell^2=GM a(1-e^2)$ and $b^2=a^2(1-e^2)$:
+\[
+T^2=\frac{4\pi^2a^2b^2}{\ell^2}=\frac{4\pi^2 a^3}{GM}.
+\]
+The constant $a^3/T^2$ depends on the central mass. When the two masses
+are comparable, use their sum in place of $M$ and use the semimajor
+axis of the relative orbit.
+
+\clearpage
+\subsection*{Assignment 1, Question 5. How far out does the comet go?}
+
+In units of astronomical units (AU) and years, Earth's orbit gives a
+convenient calibration for other small bodies orbiting the Sun:
+\[
+\frac{a^3}{T^2}\simeq\frac{(1\,\mathrm{AU})^3}{(1\,\mathrm{yr})^2}.
+\]
+One AU is approximately $1.50\times10^{11}\,\mathrm m$.
+For the lecture's comet, $T=83.6\,\mathrm{yr}$ and the perihelion
+distance is $q=0.57\,\mathrm{AU}$. The semimajor axis is
+\[
+a=\big[(83.6)^2\big]^{1/3}\,\mathrm{AU}\simeq19.12\,\mathrm{AU}.
+\]
+Since perihelion and aphelion together span the major axis when measured
+outward from the Sun in opposite directions, $q+Q=2a$. The aphelion
+distance is $Q\simeq37.7\,\mathrm{AU}$, and
+$e=1-q/a\simeq0.970$. The period determines $a$. The additional
+perihelion measurement determines how elongated the orbit is.
+
+\subsection*{Assignment 1, Question 6. Weighing Jupiter with Io}
+
+Io orbits Jupiter at a mean center-to-center distance of approximately
+$a=4.22\times10^8\,\mathrm m$ with a period of $1.77\,\mathrm{days}$.
+Treat Io as small compared with Jupiter and its orbit as nearly circular.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[inkblue,thick] (0,0) circle (1.58);
+  \filldraw[draw=rust,fill=rust!15] (0,0) circle (.22);
+  \node[below=3pt] at (0,-.22) {Jupiter};
+  \draw[guide] (.22,0) -- (1.58,0) node[midway,below] {$a$};
+  \draw[force] (1.54,0) -- (.68,0) node[above] {$\vect F_g$};
+  \draw[vector] (1.58,0) -- (1.58,1.14) node[above] {$\vect v$};
+  \fill[teal] (1.58,0) circle (2.8pt) node[right] {Io};
+\end{tikzpicture}
+\diagramcaption{Gravity supplies the inward acceleration. The velocity
+is tangent to Io's nearly circular orbit.}
+\end{center}
+
+Solve the period law for the mass and convert the period to seconds:
+\[
+M_J=\frac{4\pi^2a^3}{GT^2}
+=\frac{4\pi^2(4.22\times10^8\,\mathrm m)^3}
+{(6.67\times10^{-11}\,\mathrm{m^3,kg^{-1}\,s^{-2}})
+ (1.77\times24\times3600\,\mathrm s)^2}
+\simeq1.90\times10^{27}\,\mathrm{kg}.
+\]
+The same method works for other satellites. If a circular orbital speed
+$v$ is measured along with $T$, first infer $a=vT/(2\pi)$ and then
+substitute into the period law. If both the orbit size and period are
+measured directly, no speed measurement is needed.
+
+\clearpage
+\section{Lecture 4. Gravitational energy and equilibrium}
+
+\subsection*{Assignment 1, Question 8. How high does a radial launch go?}
+
+Gravity is conservative, so $\vect F_g=-\nabla U$, with
+$\nabla U=(\partial U/\partial x)\unitvec i
++(\partial U/\partial y)\unitvec j+(\partial U/\partial z)\unitvec k$.
+Along a vertical ray from Earth's center, write $y$ for altitude.
+With the potential energy zero at infinity,
+\[
+U(y)=-\frac{GM_E m}{R_E+y},\qquad
+F_y=-\frac{dU}{dy}=-\frac{GM_E m}{(R_E+y)^2}.
+\]
+The derivative is positive and the radial force component is negative.
+The formula $\Delta U\simeq mg\,\Delta y$ applies when the altitude
+change is small compared with Earth's radius and the motion stays near
+the surface.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[inkblue,thick] (-2.7,-.38) .. controls (-.9,.1267) and (.9,.1267) .. (2.7,-.38);
+  \node[inkblue] at (1.68,-.53) {Earth's surface};
+  \draw[guide] (0,0) -- (0,2.6);
+  \fill[teal] (0,0) circle (2.8pt) node[below] {Launch};
+  \draw[vector] (0,.06) -- (0,1.05) node[right] {$v_i$};
+  \fill[teal] (0,2.5) circle (2.8pt) node[right] {Turning point, $v_f=0$};
+  \draw[force] (0,2.45) -- (0,1.6) node[right] {$\vect F_g$};
+  \draw[<->,gray] (-1.05,0) -- node[fill=white] {$h$} (-1.05,2.5);
+\end{tikzpicture}
+\diagramcaption{In a radial launch with negligible air resistance,
+the speed drops to zero at the maximum altitude.}
+\end{center}
+
+Launch radially from the surface at $v_i=8400\,\mathrm{m/s}$, neglecting
+air resistance and Earth's rotation. At the top, $r=R_E+h$ and $K=0$:
+\begin{align*}
+\frac12 m v_i^2-\frac{GM_E m}{R_E}&=-\frac{GM_E m}{R_E+h},\\
+\frac{v_i^2}{2GM_E}&=\frac{1}{R_E}-\frac{1}{R_E+h},\\
+h&=\left(\frac{1}{R_E}-\frac{v_i^2}{2GM_E}\right)^{-1}-R_E.
+\end{align*}
+With $R_E=6.378\times10^6\,\mathrm m$ and $M_E=5.98\times10^{24}\,\mathrm{kg}$,
+the maximum altitude is approximately $8.26\times10^6\,\mathrm m$.
+This is larger than Earth's radius, so using constant surface gravity
+over the trajectory would substantially underestimate the height.
+
+This expression gives a finite turning point when the term in parentheses
+is positive. At the escape threshold, it goes to zero and the turning
+radius tends to infinity. Above that threshold, an outward radial launch
+has positive energy and continues outward.
+
+\clearpage
+\subsection*{Assignment 1, Question 9. Finding a zero-field point}
+
+Two fixed masses $m_1=135\,\mathrm{kg}$ and $m_2=435\,\mathrm{kg}$ are
+separated by $d=0.45\,\mathrm m$. A third mass $m_3=33\,\mathrm{kg}$ is
+between them. Let $x$ be measured from the smaller mass toward the larger one.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[guide] (0,0) -- (7,0);
+  \filldraw[draw=inkblue,fill=inkblue!15] (0,0) circle (.22) (7,0) circle (.31);
+  \node[above] at (0,.25) {$m_1$};
+  \node[above] at (7,.34) {$m_2$};
+  \fill[teal] (2.5,0) circle (3pt) node[above] {$m_3$};
+  \draw[force] (2.45,0) -- (.9,0) node[midway,above] {$\vect F_1$};
+  \draw[force] (2.55,0) -- (4.05,0) node[midway,above] {$\vect F_2$};
+  \draw[<->,gray] (0,-.6) -- node[fill=white] {$x$} (2.5,-.6);
+  \draw[<->,gray] (2.5,-.6) -- node[fill=white] {$d-x$} (7,-.6);
+\end{tikzpicture}
+\diagramcaption{Between the source masses the forces point in opposite
+directions. The sketch shows the cancellation position.}
+\end{center}
+
+\textbf{Force at the midpoint.} Both distances equal $d/2$, so
+\[
+\vect F_{\mathrm{net}}
+=\frac{4Gm_3(m_2-m_1)}{d^2}\unitvec i
+\simeq 1.30\times10^{-5}\,\mathrm N\,\unitvec i.
+\]
+\textbf{Position of zero force.} Equate the two force magnitudes.
+Since $0<x<d$, both distances are positive:
+\[
+\frac{m_1}{x^2}=\frac{m_2}{(d-x)^2}
+\quad\Longrightarrow\quad
+x=\frac{d\sqrt{m_1}}{\sqrt{m_1}+\sqrt{m_2}}
+\simeq0.161\,\mathrm m.
+\]
+The point is $0.289\,\mathrm m$ from the larger mass. It must be closer
+to the smaller mass for the pulls to match.
+
+\subsection*{Assignment 1, Question 10. Escape and circular speed}
+
+At radius $r$ outside a spherical mass $M$, a circular orbit requires
+$v_{\mathrm{circ}}^2/r=GM/r^2$. The escape threshold has zero total
+mechanical energy with $U(\infty)=0$. The resulting speeds are
+\[
+v_{\mathrm{circ}}=\sqrt{\frac{GM}{r}},\qquad
+v_{\mathrm{esc}}=\sqrt{\frac{2GM}{r}}=\sqrt2\,v_{\mathrm{circ}}.
+\]
+A circular orbit requires tangential motion, while a radial launch at the
+escape speed approaches zero speed at infinity. In the ideal model at
+Earth's surface, the two speeds are about $7.9$ and $11.2\,\mathrm{km/s}$.
+
+\textbf{Quick check.} If the orbital radius doubles around the same
+central mass, how do the circular speed and orbital period change?
+The speed falls by a factor of $\sqrt{2}$ and the period grows by a
+factor of $2^{3/2}$.
+
+\vfill
+{\small\textbf{Course sources.} \textit{Gravity.pdf} (Assignment 1,
+Questions 2--6) and \textit{More Gravity.pdf} (Questions 7--10).
+The field of two equal masses is grouped with the other field examples.}
