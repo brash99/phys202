@@ -1,0 +1,297 @@
+% Included from ../phys202-week7.tex through the shared course template.
+\tikzset{
+  current/.style={->,thick,teal},
+  junction/.style={circle,fill=inkblue,inner sep=1.7pt},
+  dc source/.style={circle,draw,thick,minimum size=9mm,inner sep=1pt}
+}
+
+{\sffamily\color{inkblue}\large Week 7}\par
+{\sffamily\bfseries\LARGE Resistor Networks and Kirchhoff's Rules}\par
+\vspace{4pt}
+
+\section{Lecture 13. Series and parallel resistors}
+
+\subsection*{Series. The same current passes through each resistor}
+
+Two resistors are in series when their shared node has no other branch
+attached. In steady state charge does not accumulate at that node, so
+the same current $I$ flows through both resistors. Each resistance
+produces its own voltage drop.
+
+\begin{center}
+\begin{circuitikz}
+  \node[dc source] (S) at (0,1.7) {\shortstack{$+$\\$-$}};
+  \draw[thick] (S.north)--(0,3.4)--(4.4,3.4)
+    to[R,l=$R_1$] (4.4,1.7) to[R,l=$R_2$] (4.4,0)
+    --(0,0)--(S.south);
+  \node[left] at (-.5,1.7) {$V_s$};
+  \node[junction,label=above right:$A$] at (4.4,3.4) {};
+  \node[junction,label=left:$M$] at (4.4,1.7) {};
+  \node[junction,label=below right:$B$] at (4.4,0) {};
+  \draw[current] (1.65,3.4)--(2.85,3.4) node[midway,above] {$I$};
+  \draw[current] (2.85,0)--(1.65,0);
+\end{circuitikz}
+\diagramcaption{The resistors share the unbranched node $M$. The
+source sets $V_A-V_B=V_s$.}
+\end{center}
+
+Choose $V_B=0$, so $V_A=V_s$. The drops from $A$ to $M$ and from
+$M$ to $B$ are $IR_1$ and $IR_2$:
+\[
+V_s=(V_A-V_M)+(V_M-V_B)=IR_1+IR_2=I(R_1+R_2).
+\]
+A single resistor of resistance $R_{\mathrm{eq}}=R_1+R_2$ draws the
+same current at the same terminal voltage. For a series chain,
+\[
+\boxed{R_{\mathrm{eq}}=\sum_j R_j}.
+\]
+Equivalent resistance describes the behavior seen from the external
+terminals. To find a voltage at an internal node, return to the
+individual components.
+
+\textbf{Voltage division.} The fraction of the total voltage across
+each resistor equals its fraction of the total series resistance:
+\[
+V_A-V_M=V_s\frac{R_1}{R_1+R_2},
+\qquad
+V_M-V_B=V_s\frac{R_2}{R_1+R_2}.
+\]
+The larger series resistance has the larger voltage drop. If a third
+branch is attached to $M$, check the current through each resistor
+before using the series rule.
+
+\clearpage
+\subsection*{Parallel. Each branch has the same voltage drop}
+
+Two resistors are in parallel when both terminals of one are attached
+to the same two nodes as the terminals of the other. Ideal wires have
+zero voltage drop, so each branch sees the same voltage $V_A-V_B$.
+The source current splits at $A$ and recombines at $B$.
+
+\begin{center}
+\begin{circuitikz}
+  \node[dc source] (S) at (0,1.58) {\shortstack{$+$\\$-$}};
+  \draw[thick] (S.north)--(0,3.16)--(6.1,3.16)
+    to[R,l=$R_2$] (6.1,0)--(0,0)--(S.south);
+  \draw[thick] (3.85,3.16) to[R,l=$R_1$] (3.85,0);
+  \node[left] at (-.51,1.58) {$V_s$};
+  \node[junction,label=above:$A$] at (3.85,3.16) {};
+  \node[junction,label=below:$B$] at (3.85,0) {};
+  \draw[current] (1.35,3.16)--(2.67,3.16) node[midway,above] {$I$};
+  \draw[current] (3.48,2.52)--(3.48,1.95) node[midway,left] {$I_1$};
+  \draw[current] (5.72,2.52)--(5.72,1.95) node[midway,left] {$I_2$};
+\end{circuitikz}
+\diagramcaption{Both resistors connect across $A$ and $B$.
+The total current is $I=I_1+I_2$.}
+\end{center}
+
+Since $I_1=V_s/R_1$ and $I_2=V_s/R_2$, conservation of charge gives
+\[
+I=V_s\left(\frac{1}{R_1}+\frac{1}{R_2}\right)
+ =\frac{V_s}{R_{\mathrm{eq}}}.
+\]
+For any number of parallel branches containing resistors,
+\[
+\boxed{\frac{1}{R_{\mathrm{eq}}}=\sum_j\frac{1}{R_j}},
+\qquad
+R_1\parallel R_2=\frac{R_1R_2}{R_1+R_2}.
+\]
+The equivalent resistance is smaller than the smallest individual
+resistance whenever there is more than one finite, positive branch
+resistance. Adding a branch lets the source supply more current at
+the same voltage.
+
+\textbf{Current division.} The smaller resistance carries the larger
+current. For two branches,
+\[
+\frac{I_1}{I_2}=\frac{R_2}{R_1},
+\qquad
+I_1=I\frac{R_2}{R_1+R_2},
+\qquad
+I_2=I\frac{R_1}{R_1+R_2}.
+\]
+Trace the nodes before deciding whether elements are in parallel.
+Resistors can share the same two nodes even if they are drawn far apart.
+
+\clearpage
+\subsection*{Worked example. A series--parallel network with a $34\,\mathrm V$ source}
+
+The $7\,\Omega$ and $18\,\Omega$ resistors share both nodes $X$ and
+$Y$. Replace them by one equivalent resistor when finding the terminal
+resistance. That block then lies in series with the $4\,\Omega$ and
+$9\,\Omega$ resistors.
+
+\begin{center}
+\begin{circuitikz}
+  \node[dc source] (S) at (5.1,0) {$+\;-$};
+  \draw[thick] (S.west)--(0,0)--(0,2.55)
+    to[R,l=$4\,\Omega$] (3,2.55)
+    --(3,3.46) to[R,l=$7\,\Omega$] (7.2,3.46)
+    --(7.2,2.55) to[R,l=$9\,\Omega$] (10.2,2.55)
+    --(10.2,0)--(S.east);
+  \draw[thick] (3,2.55)--(3,1.61)
+    to[R,l_=$18\,\Omega$] (7.2,1.61)--(7.2,2.55);
+  \node[junction,label=left:$X$] at (3,2.55) {};
+  \node[junction,label=right:$Y$] at (7.2,2.55) {};
+  \node[below] at (5.1,-.48) {$34\,\mathrm V$};
+  \draw[current] (0,.73)--(0,1.59) node[midway,left] {$I$};
+  \draw[current] (3.75,3.15)--(4.6,3.15) node[midway,below] {$I_7$};
+  \draw[current] (3.75,1.92)--(4.6,1.92) node[midway,above] {$I_{18}$};
+\end{circuitikz}
+\diagramcaption{The source current passes through the two outer
+resistors and splits between $X$ and $Y$.}
+\end{center}
+
+\textbf{Reduce the network.}
+\[
+R_{XY}=\frac{(7)(18)}{7+18}\,\Omega=5.04\,\Omega,
+\qquad
+R_{\mathrm{eq}}=4\,\Omega+5.04\,\Omega+9\,\Omega=18.04\,\Omega.
+\]
+The source current is $I=(34\,\mathrm V)/(18.04\,\Omega)\simeq
+1.8847\,\mathrm A$. This is also the current through each outer resistor.
+
+\textbf{Return to the parallel branches.}
+The block drop is $V_X-V_Y=IR_{XY}\simeq9.499\,\mathrm V$.
+Both branches see this drop, so
+\[
+I_7=\frac{9.499\,\mathrm V}{7\,\Omega}\simeq1.3570\,\mathrm A,
+\qquad
+I_{18}=\frac{9.499\,\mathrm V}{18\,\Omega}\simeq0.5277\,\mathrm A.
+\]
+The branch currents sum to the source current. As an independent
+check, the three successive drops along either path are approximately
+$7.539\,\mathrm V$, $9.499\,\mathrm V$, and $16.962\,\mathrm V$. They sum
+to the $34\,\mathrm V$ source rise.
+
+\textbf{Alternate route.} Once $I$ is known, use $7I_7=18I_{18}$ from
+the common drop and $I_7+I_{18}=I$ from the junction rule. This gives
+the same currents without finding the block voltage first.
+
+\clearpage
+\section{Lecture 14. Kirchhoff's junction and loop rules}
+
+\subsection*{Set up signed equations}
+
+The \textbf{junction rule} comes from conservation of charge. For a
+steady circuit, total current entering a node equals total current
+leaving it. The \textbf{loop rule} says the signed potential changes
+around a closed path in a DC circuit sum to zero.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Traversal & Potential change \\
+\midrule
+Resistor, with its assumed current & $-IR$ \\
+Resistor, against its assumed current & $+IR$ \\
+Ideal source, from $-$ to $+$ & $+V_s$ \\
+Ideal source, from $+$ to $-$ & $-V_s$ \\
+Ideal wire & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Assign one reference direction to every branch current. Choose
+directions around independent loops. Use the assigned current and
+source polarities consistently in every equation. A negative solved
+current means the actual current flows opposite its assigned arrow.
+The equations at two nodes can express the same constraint, as in the
+circuit below.
+
+\subsection*{Worked example. A two-source circuit}
+
+Use the three reference currents from the handwritten example.
+$I_1$ and $I_2$ enter the top node $A$ and $I_3$ leaves it. Set the
+bottom node $B$ to zero potential. The $5\,\Omega$ and $1\,\Omega$
+resistors in the center have the same current, as do the
+$3\,\Omega$ and $1\,\Omega$ resistors on the right.
+
+\begin{center}
+\begin{circuitikz}
+  \node[dc source] (C) at (3.35,1.0) {\shortstack{$+$\\$-$}};
+  \node[dc source] (D) at (7.7,1.0) {\shortstack{$+$\\$-$}};
+  \draw[thick] (C.south)--(3.35,0)--(0,0)
+    to[R,l=$10\,\Omega$] (0,4.76)--(3.35,4.76)
+    to[R,l=$3\,\Omega$] (7.7,4.76)
+    to[R,l=$1\,\Omega$] (7.7,2.22)--(D.north);
+  \draw[thick] (D.south)--(7.7,0)--(3.35,0);
+  \draw[thick] (C.north)--(3.35,1.65)
+    to[R,l=$1\,\Omega$] (3.35,3.2)
+    to[R,l=$5\,\Omega$] (3.35,4.76);
+  \node[junction,label=above:$A$] at (3.35,4.76) {};
+  \node[junction,label=below:$B$] at (3.35,0) {};
+  \node[right] at (3.84,1.0) {$4\,\mathrm V$};
+  \node[right] at (8.19,1.0) {$19\,\mathrm V$};
+  \draw[current] (-.43,2.02)--(-.43,1.35) node[midway,left] {$I_3$};
+  \draw[current] (2.92,3.23)--(2.92,3.94) node[midway,left] {$I_1$};
+  \draw[current] (6.63,4.30)--(5.78,4.30) node[midway,below] {$I_2$};
+\end{circuitikz}
+\diagramcaption{The center and right branches contain sources as well as
+resistors. The arrows assign reference directions before solving.}
+\end{center}
+
+\clearpage
+\subsection*{Solve and check the two-source circuit}
+
+The junction rule at $A$ gives $I_1+I_2-I_3=0$. The rule at $B$
+gives the same equation with signs reversed. Take the left loop up
+the center branch and down the left branch. Take the right loop up
+the right branch and down the center branch. The independent equations
+are
+\begin{align*}
+\text{Left loop:}\quad
+ &(4\,\mathrm V)-(6\,\Omega)I_1-(10\,\Omega)I_3=0,\\
+\text{Right loop:}\quad
+ &(19\,\mathrm V)-(4\,\Omega)I_2+(6\,\Omega)I_1-(4\,\mathrm V)=0,\\
+\text{Node }A:\quad &I_1+I_2-I_3=0.
+\end{align*}
+
+The potential at $A$ provides a compact way to solve the same system.
+Compute $V_A$ by going from $B$ to $A$ on each branch:
+\[
+V_A=(10\,\Omega)I_3
+    =4\,\mathrm V-(6\,\Omega)I_1
+    =19\,\mathrm V-(4\,\Omega)I_2.
+\]
+Express each current in terms of $V_A$ and substitute into the
+junction rule:
+\[
+\frac{4\,\mathrm V-V_A}{6\,\Omega}
+ +\frac{19\,\mathrm V-V_A}{4\,\Omega}
+ =\frac{V_A}{10\,\Omega}.
+\]
+This gives $V_A=\tfrac{325}{31}\,\mathrm V\simeq10.48\,\mathrm V$ and
+\[
+\boxed{I_1\simeq-1.08\,\mathrm A,\quad
+       I_2\simeq 2.13\,\mathrm A,\quad
+       I_3\simeq 1.05\,\mathrm A.}
+\]
+The center current actually flows down, from $A$ toward $B$. With the
+actual directions, the right branch delivers about $2.13\,\mathrm A$
+to $A$. About $1.08\,\mathrm A$ leaves through the center and
+$1.05\,\mathrm A$ through the left branch.
+
+\textbf{Power check.} Current leaves the positive terminal of the
+$19\,\mathrm V$ source, which supplies about $40.45\,\mathrm W$.
+Current enters the positive terminal of the $4\,\mathrm V$ source,
+which absorbs about $4.32\,\mathrm W$ in this ideal model. The resistors
+dissipate the remaining $36.13\,\mathrm W$ in total.
+
+\subsection*{Check your understanding}
+
+\begin{enumerate}
+  \item A $6\,\Omega$ and a $3\,\Omega$ resistor are connected in
+  parallel. What resistance does the source see? Which branch has the
+  larger current?
+  \item You reverse the direction used to traverse a loop while
+  keeping all current arrows fixed. What happens to the loop equation?
+\end{enumerate}
+{\small\textbf{Answers.} (1) $2\,\Omega$. The $3\,\Omega$ branch
+carries twice the current of the $6\,\Omega$ branch.
+(2) Every potential-change term reverses sign, so the equation gives
+the same constraint.}
+
+\vfill
+{\small\textbf{Course source.} \textit{Resistors.pdf}. The node-voltage
+solution and power balance supplement the handwritten loop calculation.}

@@ -74,6 +74,11 @@ current, resistance, electrical power, and a one-loop DC circuit. Edit the
 [Week 6 source](LectureNotes/Week6/lecture-notes.tex) and run
 `latexmk -cd -pdf LectureNotes/phys202-week6.tex` to build it.
 
+[Week 7 PDF](output/pdf/PHYS202-Week7.pdf) covers series and parallel
+resistors, mixed networks, and Kirchhoff's rules. Edit the
+[Week 7 source](LectureNotes/Week7/lecture-notes.tex) and run
+`latexmk -cd -pdf LectureNotes/phys202-week7.tex` to build it.
+
 Example Python codes and notebooks
 ---------------------------
 
