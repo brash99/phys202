@@ -59,6 +59,11 @@ and run `latexmk -cd -pdf LectureNotes/phys202-week2.tex` to build it.
 fields, and dipoles. Edit the [Week 3 source](LectureNotes/Week3/lecture-notes.tex)
 and run `latexmk -cd -pdf LectureNotes/phys202-week3.tex` to build it.
 
+[Week 4 PDF](output/pdf/PHYS202-Week4.pdf) covers continuous charge distributions,
+electric flux, Gauss's law, and electric potential. Edit the
+[Week 4 source](LectureNotes/Week4/lecture-notes.tex) and run
+`latexmk -cd -pdf LectureNotes/phys202-week4.tex` to build it.
+
 Example Python codes and notebooks
 ---------------------------
 
