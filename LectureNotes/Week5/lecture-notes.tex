@@ -1,0 +1,443 @@
+% Included from ../phys202-week5.tex through the shared course template.
+\tikzset{
+  field/.style={->,thick,teal},
+  gaussian/.style={draw=inkblue,dashed,thick},
+  charge/.style={circle,draw=rust,fill=rust!10,text=rust,minimum size=6mm,inner sep=0pt}
+}
+{\sffamily\color{inkblue}\large Week 5}\par
+{\sffamily\bfseries\LARGE Gauss's Law and Capacitance}\par
+\vspace{4pt}
+
+\section{Lecture 9. Using Gauss's law}
+
+\subsection*{Flux counts signed enclosed charge}
+
+Week 4 introduced the outward flux through a closed surface $S$:
+\[
+\oint_S\vect E\cdot d\vect A=\frac{Q_{\rm enc}}{\varepsilon_0},
+\qquad
+\varepsilon_0\simeq8.854\times10^{-12}\,\mathrm{C^2/(N\,m^2)},
+\qquad
+k_e=\frac{1}{4\pi\varepsilon_0}.
+\]
+For a point charge $Q$ at the center of a sphere, the signed radial field
+$k_eQ/r^2$ is constant on the surface. Multiplying by the area $4\pi r^2$
+gives $4\pi k_eQ=Q/\varepsilon_0$. For any closed surface, net flux
+depends only on the total signed charge enclosed. Determining the field
+from flux also requires knowing how the field varies across the surface.
+
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=.68cm]
+  \draw[gray,dashed] (0,0) ellipse (2.35 and 2.19);
+  \draw[inkblue,dashed,thick] (-.28,.78) ellipse (1.17 and 1.23);
+  \draw[teal,dashed,thick] (.28,-.78) ellipse (1.17 and 1.23);
+  \node[inkblue] at (-1.37,1.81) {$S_1$};
+  \node[teal] at (1.43,-1.78) {$S_2$};
+  \node[gray!75!black] at (2.11,1.4) {$S_3$};
+  \foreach \y/\q in {1.55/-2Q,0/+Q,-1.55/-Q} {
+    \fill[rust] (0,\y) circle (2.3pt);
+    \node[right] at (0,\y) {$\q$};
+  }
+\end{tikzpicture}
+\diagramcaption{Cross sections through three closed surfaces.
+The fluxes are $-Q/\varepsilon_0$ through $S_1$, zero through $S_2$,
+and $-2Q/\varepsilon_0$ through $S_3$.}
+\end{center}
+
+\subsection*{Worked example. A sphere offset from a charged line}
+
+An infinite line has uniform linear charge density $\lambda$. A sphere
+of radius $R$ has its center a perpendicular distance $d$ from the line.
+For $R<d$ the line misses the sphere, so the net flux is zero. When $R>d$,
+the line cuts a chord. Half the chord and the offset are the legs of a
+right triangle with hypotenuse $R$:
+\[
+L_{\rm in}=2\sqrt{R^2-d^2},
+\qquad
+\Phi_E=\frac{\lambda L_{\rm in}}{\varepsilon_0}
+      =\frac{2\lambda}{\varepsilon_0}\sqrt{R^2-d^2}.
+\]
+The result tends to zero at tangency. External parts of the line can
+produce a nonzero field on the sphere even when the enclosed length is zero.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[gaussian] (0,0) circle (1.13);
+  \draw[rust,thick] (-1.65,.57)--(1.65,.57) node[right] {$\lambda$};
+  \draw[very thick,rust] (-.976,.57)--(.976,.57);
+  \draw[guide] (0,0)--node[left] {$d$}(0,.57);
+  \draw[inkblue] (0,0)--node[below right] {$R$}(.976,.57);
+  \draw (0,.46)--(.11,.46)--(.11,.57);
+  \fill[inkblue] (0,0) circle (1.7pt);
+  \node[above] at (0,.66) {$L_{\rm in}$};
+\end{tikzpicture}
+\diagramcaption{In the cross section containing the line and sphere
+center, only the highlighted chord contributes to the enclosed charge.}
+\end{center}
+
+\clearpage
+\subsection*{Cylindrical symmetry. Line charge and solid cylinder}
+
+Choose a Gaussian surface that uses the symmetry of the source.
+An infinitely long, uniform line charge is invariant under rotations
+about its axis and translations along it. Reflection symmetry along
+the axis eliminates any axial field. The field is radial and its
+signed component $E_r$ depends only on radius $r$.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[gaussian] (-2.1,.88)--(2.1,.88) (-2.1,-.88)--(2.1,-.88);
+  \draw[gaussian] (-2.1,0) ellipse (.28 and .88);
+  \draw[gaussian] (2.1,0) ellipse (.28 and .88);
+  \draw[rust,very thick] (-3.8,0)--(3.8,0) node[right] {$\lambda$};
+  \foreach \x in {-1.35,-.55,1.35}
+    {\draw[field] (\x,.88)--(\x,1.5); \draw[field] (\x,-.88)--(\x,-1.33);}
+  \node[teal,above] at (1.35,1.5) {$\vect E$};
+  \draw[<->,gray] (.42,0)--node[right] {$r$}(.42,.88);
+  \draw[<->,gray] (-2.1,-1.64)--node[fill=white] {$\ell$}(2.1,-1.64);
+\end{tikzpicture}
+\diagramcaption{A coaxial Gaussian cylinder around a positive line charge.
+Only the curved wall contributes to flux.}
+\end{center}
+
+On the curved wall, $E_r$ is constant. On each end cap the radial
+field is perpendicular to the area vector. The enclosed charge is
+$\lambda\ell$, so
+\[
+E_r(2\pi r\ell)=\frac{\lambda\ell}{\varepsilon_0}
+\quad\Longrightarrow\quad
+E_r(r)=\frac{\lambda}{2\pi\varepsilon_0 r}.
+\]
+The same method applies to a very long solid cylinder of radius $R$
+with uniform volume charge density $\rho$. A coaxial surface encloses
+$\rho\pi r^2\ell$ inside the material and $\rho\pi R^2\ell$ outside it:
+\[
+E_r(r)=
+\begin{cases}
+\displaystyle\frac{\rho r}{2\varepsilon_0}, & 0\le r\le R,\\[6pt]
+\displaystyle\frac{\rho R^2}{2\varepsilon_0 r}, & r\ge R.
+\end{cases}
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=1.8cm,y=1.3cm]
+  \draw[axis] (0,0)--(3.1,0) node[right] {$r/R$};
+  \draw[axis] (0,0)--(0,1.4) node[above] {$E_r/E_r(R)$};
+  \draw[guide] (0,1)--(1,1)--(1,0);
+  \draw[inkblue,very thick] (0,0)--(1,1);
+  \draw[inkblue,very thick,domain=1:2.95,samples=32] plot (\x,{1/\x});
+  \node[left] at (0,1) {$1$};
+  \node[below] at (1,0) {$1$};
+  \node[above] at (1.98,.57) {$\propto 1/r$};
+\end{tikzpicture}
+\diagramcaption{The solid cylinder's field rises linearly inside and
+joins the exterior $1/r$ curve at the surface.}
+\end{center}
+
+Outside, the charged cylinder behaves like a line with
+$\lambda=\rho\pi R^2$. The long-cylinder approximation applies away
+from the ends.
+
+\clearpage
+\subsection*{Planar symmetry. An infinite sheet of charge}
+
+An isolated infinite sheet with uniform positive surface charge density
+$\sigma$ produces a field perpendicular to the sheet. Reflection
+symmetry gives equal magnitudes and opposite directions on the two
+sides. A Gaussian pillbox of cap area $A_g$ straddles the sheet. Its
+side wall has zero flux, and each cap contributes $EA_g$:
+\[
+2EA_g=\frac{\sigma A_g}{\varepsilon_0},
+\qquad
+E=\frac{\sigma}{2\varepsilon_0}.
+\]
+For a negative sheet, reverse the field arrows and use $|\sigma|$ for
+the magnitude. The area cancels, and the ideal infinite sheet gives
+the same magnitude at any distance.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[rust,very thick] (-3.35,0)--(3.35,0);
+  \foreach \x in {-3,-2.2,-1.4,-.6,.2,1,1.8,2.6} \node[rust,above] at (\x,0) {$+$};
+  % Side-view pillbox edges and caps.
+  \draw[gaussian] (-.88,-.83) rectangle (.88,.83);
+  \foreach \x in {-2.4,-1.59,-.43,.43,1.59,2.4} {
+    \draw[field] (\x,.24)--(\x,1.18);
+    \draw[field] (\x,-.16)--(\x,-1.18);
+  }
+  \node[inkblue] at (0,1.39) {$A_g$};
+\end{tikzpicture}
+\diagramcaption{Side view of a Gaussian pillbox. The two caps lie
+parallel to the charged sheet.}
+\end{center}
+
+\subsection*{Two opposite sheets make a parallel-plate capacitor}
+
+Idealize the plates as large parallel sheets carrying $+\sigma$ and
+$-\sigma$. Between them, the two fields point from the positive plate
+to the negative plate and add. On the outside, they cancel. For real
+plates this is an approximation valid away from the edges when the
+gap $d$ is small compared with the plate dimensions.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[rust,very thick] (-2.95,.83)--(2.95,.83);
+  \draw[inkblue,very thick] (-2.95,-.83)--(2.95,-.83);
+  \node[rust,left] at (-2.95,.83) {$+Q$};
+  \node[inkblue,left] at (-2.95,-.83) {$-Q$};
+  \foreach \x in {-2.55,-1.55,-.55,.45,1.45,2.45}
+    \draw[field] (\x,.73)--(\x,-.7);
+  \draw[<->,gray] (3.29,-.83)--node[right] {$d$}(3.29,.83);
+  \node[above] at (0,.87) {Plate area $A$};
+\end{tikzpicture}
+\diagramcaption{The field in the gap is approximately uniform.
+Potential decreases from the positive plate to the negative plate.}
+\end{center}
+
+Writing $Q$ for the magnitude of the charge on either plate,
+\[
+E=\frac{\sigma}{\varepsilon_0}=\frac{Q}{\varepsilon_0 A},
+\qquad
+\Delta V=V_+-V_-=Ed.
+\]
+The same gap field follows from a pillbox with one cap inside the
+positive conductor, where the electrostatic field is zero, and one
+cap in the gap.
+
+\clearpage
+\section{Lecture 10. Capacitance and stored energy}
+
+\subsection*{Capacitance measures charge per volt}
+
+For a capacitor, $C=Q/\Delta V$, with $Q$ the magnitude of the charge
+on one plate and $\Delta V=V_+-V_->0$. A battery connected across the
+plates sets $\Delta V$. In the vacuum parallel-plate approximation,
+substitute $\Delta V=Qd/(\varepsilon_0 A)$:
+\[
+\boxed{C=\frac{\varepsilon_0 A}{d}},\qquad Q=C\Delta V.
+\]
+The unit is the farad, $1\,\mathrm F=1\,\mathrm{C/V}$. Larger plates
+hold more charge at a fixed voltage. Bringing them closer together
+also increases the capacitance.
+
+\textbf{Example.} For square plates $10\,\mathrm{cm}$ on a side and
+$1.0\,\mathrm{mm}$ apart,
+\[
+C=(8.854\times10^{-12}\,\mathrm{F/m})
+  \frac{(0.10\,\mathrm m)^2}{0.0010\,\mathrm m}
+  =8.854\times10^{-11}\,\mathrm F\simeq89\,\mathrm{pF}.
+\]
+
+\subsection*{Energy builds up as the capacitor charges}
+
+When a capacitor already carries charge $q$, its voltage is $q/C$.
+Moving another small amount of charge $dq$ onto the positive plate
+requires work $dW=(q/C)\,dq$ in a reversible charging process.
+Integrating from zero to $Q$ gives the stored energy:
+\[
+U=\int_0^Q\frac{q}{C}\,dq
+ =\frac{Q^2}{2C}=\frac12Q\Delta V=\frac12C(\Delta V)^2.
+\]
+
+\begin{center}
+\begin{tikzpicture}
+  \fill[teal!14] (0,0)--(4.5,1.98)--(4.5,0)--cycle;
+  \draw[axis] (0,0)--(5.23,0) node[right] {$q$};
+  \draw[axis] (0,0)--(0,2.5) node[above] {$V$};
+  \draw[inkblue,very thick] (0,0)--(4.5,1.98) node[right] {$V=q/C$};
+  \draw[guide] (0,1.98)--(4.5,1.98)--(4.5,0);
+  \node[left] at (0,1.98) {$\Delta V$};
+  \node[below] at (4.5,0) {$Q$};
+  \node[teal] at (3.3,.54) {$U$};
+\end{tikzpicture}
+\diagramcaption{The area under the voltage-versus-charge curve is the
+work stored as electrostatic energy.}
+\end{center}
+
+For parallel plates, substitute $C=\varepsilon_0A/d$ and $\Delta V=Ed$:
+\[
+U=\tfrac12\varepsilon_0 E^2(Ad),
+\qquad
+u_E=\frac{U}{Ad}=\tfrac12\varepsilon_0E^2.
+\]
+The last expression is the electric energy density in vacuum, in
+$\mathrm{J/m^3}$. Between ideal plates it is uniform. The gap volume
+is $Ad$.
+
+\clearpage
+\subsection*{Worked examples from Assignment 4. Capacitors and voltage}
+
+\textbf{1. Large plates in the parallel-plate model.}
+Use area $A=1.00\,\mathrm{km^2}=1.00\times10^6\,\mathrm{m^2}$ and gap
+$d=600\,\mathrm m$. For a target field $E=3.00\times10^6\,\mathrm{V/m}$,
+\[
+C=\frac{\varepsilon_0 A}{d}\simeq14.8\,\mathrm{nF},
+\qquad
+Q=C(Ed)=\varepsilon_0 AE\simeq26.6\,\mathrm C.
+\]
+The model neglects fringing. With a gap comparable to the plate width,
+treat these values as estimates from the idealized geometry.
+
+\textbf{2. Find the plate separation from surface charge density.}
+Convert $35\,\mathrm{nC/cm^2}$ to $3.5\times10^{-4}\,\mathrm{C/m^2}$.
+For $\Delta V=150\,\mathrm V$ and negligible fringing,
+\[
+E=\frac{\sigma}{\varepsilon_0}\simeq3.95\times10^7\,\mathrm{V/m},
+\qquad
+d=\frac{\Delta V}{E}\simeq3.79\,\mu\mathrm m.
+\]
+
+\textbf{3. Potential difference along a two-segment path.}
+Let $\vect E=-E_0\unitvec j$ with $E_0=255\,\mathrm{V/m}$. Start at
+$A=(-0.2,-0.3)\,\mathrm m$, move up to $C=(-0.2,0.5)\,\mathrm m$, and
+then move right to $B=(0.4,0.5)\,\mathrm m$. The vertical segment gives
+$V_C-V_A=+E_0(0.8\,\mathrm m)=204\,\mathrm V$. The horizontal segment
+is perpendicular to the field, so $V_B-V_C=0$. Thus $V_B-V_A=204\,\mathrm V$.
+Going directly from $A$ to $B$ gives the same result.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[axis] (-2.6,0)--(3.08,0) node[right] {$x$};
+  \draw[axis] (0,-1.55)--(0,2.14) node[above] {$y$};
+  \coordinate (A) at (-1.27,-1.10);
+  \coordinate (C) at (-1.27,1.55);
+  \coordinate (B) at (2.12,1.55);
+  \draw[vector] (A)--(C) node[midway,left] {$0.8\,\mathrm m$};
+  \draw[vector] (C)--(B) node[midway,above] {$0.6\,\mathrm m$};
+  \foreach \pt/\anchor in {A/below,C/above left,B/right}
+    \fill[inkblue] (\pt) circle (2.4pt) node[\anchor] {$\pt$};
+  \foreach \x in {.75,1.5,2.25} \draw[field] (\x,-.23)--(\x,-1.25);
+  \node[teal,right] at (2.25,-.81) {$\vect E$};
+\end{tikzpicture}
+\diagramcaption{Only the displacement along the field direction
+contributes to the potential difference.}
+\end{center}
+
+\textbf{4. Field between two plates.}
+For plates $0.017\,\mathrm m$ apart and a potential difference of
+$25{,}040\,\mathrm V$, the uniform-field estimate is
+\[
+E=\frac{25{,}040\,\mathrm V}{0.017\,\mathrm m}
+ \simeq1.47\times10^6\,\mathrm{V/m}.
+\]
+The field points from the plate at higher potential to the plate at
+lower potential.
+
+\clearpage
+\subsection*{Assignment 4, Question 5. Where do the field and potential vanish?}
+
+Place $+q$ at $x=0$ and $-2q$ at $x=L$, where $q>0$ and
+$L=7.9\,\mathrm m$. Take $V=0$ at infinity. Electric fields add as
+vectors, while potentials add as signed scalars. Their zeros generally
+occur at different locations.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[axis] (-5.5,0)--(5.75,0) node[right] {$x$};
+  \node[charge] at (0,0) {$+$};
+  \node[charge,draw=inkblue,text=inkblue,fill=inkblue!10] at (4.2,0) {$-$};
+  \node[below=8pt] at (0,0) {$+q$ at $0$};
+  \node[below=8pt] at (4.2,0) {$-2q$ at $L$};
+  \draw[field] (-3,.3)--(-4.1,.3) node[above] {$\vect E_+$};
+  \draw[field] (-3,.3)--(-1.9,.3) node[above] {$\vect E_-$};
+  \fill[inkblue] (-3,0) circle (2.4pt);
+  \draw[field] (1.52,.3)--(2.63,.3) node[above] {$\vect E_+$};
+  \draw[field] (1.52,.72)--(2.63,.72) node[above] {$\vect E_-$};
+  \fill[inkblue] (1.52,0) circle (2.4pt);
+\end{tikzpicture}
+\diagramcaption{Between the charges, both field contributions point right.
+To the left, they oppose. Positions and arrow lengths are schematic.}
+\end{center}
+
+\textbf{Zero field.}
+For $0<x<L$, the two fields point in the same direction. For $x>L$,
+the larger negative charge is closer and dominates. For $x=-d<0$,
+equate the opposing magnitudes:
+\[
+\frac{k_e q}{d^2}=\frac{2k_e q}{(L+d)^2}
+\quad\Longrightarrow\quad
+L+d=\sqrt{2}\,d
+\quad\Longrightarrow\quad
+x=-\frac{L}{\sqrt{2}-1}\simeq-19.1\,\mathrm m.
+\]
+
+\textbf{Zero potential.}
+Along the axis, the potential is
+\[
+V(x)=k_e q\left(\frac{1}{|x|}-\frac{2}{|x-L|}\right).
+\]
+Thus $V=0$ when the distance to $-2q$ is twice the distance to $+q$.
+Between the charges, $L-x=2x$, so $x=L/3\simeq2.63\,\mathrm m$.
+To the left, $L+d=2d$, so $x=-L=-7.9\,\mathrm m$. To the right,
+the required distance ratio is impossible because the negative source
+is closer. These are the two finite axial zeros of $V$.
+
+\textbf{Check.} At a field zero on the axis, $dV/dx=0$. That condition
+means the potential is stationary there. Its value follows from the
+potential formula and the chosen reference.
+
+\clearpage
+\subsection*{Assignment 4, Questions 6--7. Potential energy and superposition}
+
+\textbf{6. Assemble four equal charges at the corners of a square.}
+Four charges $Q$ occupy the corners of a square of side $s$. With the
+zero of potential energy taken at infinite separation, sum over the
+six distinct pairs. Four pairs lie along sides of length $s$ and
+two along diagonals of length $\sqrt2\,s$.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[inkblue,thick] (0,0) rectangle (2.55,2.55);
+  \draw[guide] (0,0)--(2.55,2.55) (0,2.55)--(2.55,0);
+  \node[inkblue,below] at (1.275,0) {$s$};
+  \node[inkblue,left] at (0,1.275) {$s$};
+  \node[fill=white,inner sep=2pt] at (1.78,1.78) {$\sqrt{2}\,s$};
+  \foreach \x in {0,2.55} \foreach \y in {0,2.55}
+    \node[charge] at (\x,\y) {$Q$};
+\end{tikzpicture}
+\diagramcaption{Each side and each diagonal represents one interacting
+pair. Count a pair only once.}
+\end{center}
+
+\[
+U_{\mathrm{total}}=\sum_{i<j}\frac{k_e q_iq_j}{r_{ij}}
+ =4\frac{k_eQ^2}{s}+2\frac{k_eQ^2}{\sqrt2\,s}
+ =(4+\sqrt2)\frac{k_eQ^2}{s}.
+\]
+The positive result is the reversible external work needed to assemble
+the configuration from charges initially far apart.
+
+\textbf{7. Field and potential at the midpoint of two equal charges.}
+Each source has charge $q_1=1.5\,\mu\mathrm C$ and lies at distance
+$d=0.80\,\mathrm m$ from the midpoint $P$. The two fields at $P$
+have equal magnitudes and opposite directions. The potentials have
+equal signs and add:
+\[
+\vect E(P)=0,\qquad
+V(P)=\frac{k_e q_1}{d}+\frac{k_e q_1}{d}
+=\frac{2k_e q_1}{d}\simeq33.7\,\mathrm{kV}.
+\]
+A test charge $q_2$ at $P$ feels zero net electric force from these
+sources. Its interaction energy with them is $q_2V(P)$.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[gray] (-2.7,0)--(2.7,0);
+  \node[charge] at (-2.7,0) {$+$};
+  \node[charge] at (2.7,0) {$+$};
+  \node[above=8pt] at (-2.7,0) {$q_1$};
+  \node[above=8pt] at (2.7,0) {$q_1$};
+  \fill[inkblue] (0,0) circle (2.4pt) node[below] {$P$};
+  \draw[field] (0,.36)--(1.23,.36) node[above] {$\vect E_{\rm left}$};
+  \draw[field] (0,.36)--(-1.23,.36) node[above] {$\vect E_{\rm right}$};
+  \node[below,gray!80!black] at (-1.37,0) {$d$};
+  \node[below,gray!80!black] at (1.37,0) {$d$};
+\end{tikzpicture}
+\diagramcaption{At the midpoint the fields cancel, while both source
+charges contribute the same positive potential.}
+\end{center}
+
+\vfill
+{\small\textbf{Course sources.} \textit{Gauss's Law.pdf},
+\textit{Capacitance.pdf}, and \textit{Assignment4Solutions.pdf}.
+Example numbering follows the handwritten solution set.}

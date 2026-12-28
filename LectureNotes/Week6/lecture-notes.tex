@@ -1,0 +1,357 @@
+% Included from ../phys202-week6.tex through the shared course template.
+\tikzset{
+  current/.style={->,thick,teal},
+  terminal/.style={circle,fill=inkblue,inner sep=1.7pt},
+  source charge/.style={circle,draw=rust,fill=rust!10,text=rust,minimum size=6mm,inner sep=0pt}
+}
+
+{\sffamily\color{inkblue}\large Week 6}\par
+{\sffamily\bfseries\LARGE From Capacitors to DC Circuits}\par
+\vspace{4pt}
+
+\section{Lecture 11. Capacitance and electric work revisited}
+
+\subsection*{Assignment 4, Question 1. Cloud and ground as parallel plates}
+
+Model a charged cloud and the ground below it as parallel plates.
+Take the cloud to be positive, the effective area to be
+$A=1.0\,\mathrm{km^2}=1.0\times10^6\,\mathrm{m^2}$, and the separation to be
+$d=850\,\mathrm m$. For this model, use the vacuum permittivity
+$\varepsilon_0$. The atmosphere and the shape of the cloud are idealized.
+The gap is comparable to the nominal plate width, so the estimate
+neglects substantial departures from the uniform-field geometry.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[rust,very thick] (-3.4,1.04)--(3.4,1.04);
+  \draw[inkblue,very thick] (-3.4,-1.04)--(3.4,-1.04);
+  \node[above,rust] at (0,1.16) {Cloud, $+Q$};
+  \node[below,inkblue] at (0,-1.16) {Ground, $-Q$};
+  \foreach \x in {-2.6,-1.3,0,1.3,2.6}
+    \draw[current] (\x,.88)--(\x,-.87);
+  \node[teal,right] at (.05,.18) {$\vect E$};
+  \draw[<->,gray] (3.77,-1.04)--node[right] {$d$}(3.77,1.04);
+\end{tikzpicture}
+\diagramcaption{The assumed uniform field points from the positively
+charged cloud toward the ground.}
+\end{center}
+
+For the handwritten example's field $E=2.00\times10^6\,\mathrm{V/m}$,
+take $\Delta V=V_{\rm cloud}-V_{\rm ground}>0$:
+\begin{align*}
+C &= \frac{\varepsilon_0 A}{d}\simeq1.04\times10^{-8}\,\mathrm F
+     =10.4\,\mathrm{nF},\\
+\Delta V &= Ed=1.70\times10^9\,\mathrm V,\\
+Q &= C\Delta V=\varepsilon_0 AE\simeq17.7\,\mathrm C.
+\end{align*}
+At fixed $A$ and $E$, the plate separation cancels out of the charge
+estimate. It still affects the voltage and capacitance separately.
+
+\subsection*{Assignment 4, Question 3. Potential change in a downward field}
+
+Let $\vect E=-E_0\unitvec j$ and take any displacement
+$\Delta\vect r=\Delta x\unitvec i+\Delta y\unitvec j$. The field does work
+$W_E=q\vect E\cdot\Delta\vect r=-qE_0\Delta y$, so
+\[
+V_B-V_A=-\frac{W_E}{q}=E_0\Delta y.
+\]
+For $E_0=260\,\mathrm{V/m}$ and $\Delta y=+0.80\,\mathrm m$, the
+potential increases by $208\,\mathrm V$. A horizontal segment has
+zero potential change in this field. These values are the Week 6
+variant of the example in Week 5.
+
+\clearpage
+\subsection*{Assignment 4, Question 6. Assemble a square of charges}
+
+Place four equal charges $Q$ at the corners of a square of side $s$,
+starting with all charges far apart. Bring in each charge slowly so the
+kinetic energy change is negligible. At each step, the change in
+interaction energy is the charge being added times the potential
+created at its destination by the charges already in place:
+\[
+\Delta U_i=Q V_{\mathrm{previous}}(\vect r_i).
+\]
+Two charges of the same sign repel, so bringing them closer together
+requires positive external work.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[inkblue,thick] (0,0) rectangle (3,3);
+  \draw[guide] (0,0)--(3,3) (0,3)--(3,0);
+  \foreach \x/\y/\label in {0/3/1,3/3/2,0/0/3,3/0/4} {
+    \node[source charge] at (\x,\y) {$Q$};
+    \node[above=9pt] at (\x,\y) {\label};
+  }
+  \node[below] at (1.5,0) {$s$};
+  \node[fill=white,inner sep=2pt] at (2.02,1.00) {$\sqrt2\,s$};
+\end{tikzpicture}
+\diagramcaption{The numbers give the order in which the charges are
+placed. Each newly formed pair contributes once.}
+\end{center}
+
+It is convenient to tabulate the increments in units of $k_eQ^2/s$:
+\begin{center}
+\begin{tabular}{@{}clc@{}}
+\toprule
+Charge added & New distances to existing charges & $\Delta U_i/(k_eQ^2/s)$ \\
+\midrule
+1 & None & $0$ \\
+2 & $s$ & $1$ \\
+3 & $s,\sqrt2\,s$ & $1+1/\sqrt2$ \\
+4 & $s,s,\sqrt2\,s$ & $2+1/\sqrt2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The sum counts four side pairs and two diagonal pairs, just as in
+the direct pair sum from Week 5:
+\[
+\Delta U=(4+\sqrt2)\frac{k_eQ^2}{s},
+\qquad
+W_{\rm ext}=+\Delta U,
+\qquad
+W_E=-\Delta U.
+\]
+Adding the charges in a different order can change the work in an
+individual step. The total depends only on the initial and final
+configurations.
+
+\clearpage
+\section{Lecture 12. Current, resistance, and electric circuits}
+
+\subsection*{Current measures charge crossing a surface per unit time}
+
+Water flow measures how much volume passes a cross section each
+second. Electric current measures how much signed charge passes a
+cross section each second. Choose a positive direction through the
+cross section. The average current over an interval is $\Delta Q/\Delta t$.
+The instantaneous current is
+\[
+I=\frac{dQ}{dt},
+\qquad
+1\,\mathrm A=1\,\mathrm{C/s}.
+\]
+Conventional current follows the motion of positive charge. In a
+metal wire the mobile carriers are electrons, so electron drift is
+opposite the direction of conventional current.
+
+\begin{center}
+\begin{tikzpicture}
+  \fill[inkblue!7] (-3.15,-.5) rectangle (3.15,.5);
+  \draw[inkblue,thick] (-3.15,.5)--(3.15,.5) (-3.15,-.5)--(3.15,-.5);
+  \draw[inkblue,thick] (-3.15,0) ellipse (.18 and .5);
+  \draw[inkblue,thick] (3.15,0) ellipse (.18 and .5);
+  \filldraw[fill=rust!15,draw=rust] (0,0) ellipse (.19 and .5);
+  \node[rust,above] at (0,.58) {Cross-sectional area $A$};
+  \draw[current] (.38,0)--(2.23,0) node[above] {$I$};
+  \draw[vector] (-.38,-.88)--(-2.4,-.88) node[below] {Electron drift};
+\end{tikzpicture}
+\diagramcaption{Current describes the rate through the entire cross
+section. Current density describes how the flow is distributed over it.}
+\end{center}
+
+\textbf{Assignment 5, Question 1. Counting electrons.}
+An electron beam delivers a current of magnitude $30\,\mu\mathrm A$
+for $25.0\,\mathrm s$. The magnitude of charge reaching the screen is
+\[
+|\Delta Q|=(30\times10^{-6}\,\mathrm A)(25.0\,\mathrm s)
+           =7.50\times10^{-4}\,\mathrm C.
+\]
+Each electron has charge magnitude $e=1.602\times10^{-19}\,\mathrm C$.
+The number reaching the screen is $|\Delta Q|/e\simeq4.68\times10^{15}$.
+
+\textbf{Assignment 5, Question 2. Differentiate the charge.}
+With $Q(t)=4t^3+5t+6$ in coulombs for $t$ in seconds,
+$I(t)=12t^2+5$ in amperes. At $t=1.06\,\mathrm s$, $I\simeq18.5\,\mathrm A$.
+For uniform flow normal to an area $A$, the current density magnitude
+is $J=|I|/A$. In general, $I=\int_A\vect J\cdot d\vect A$.
+
+The handwritten substitution uses $A=1.96\,\mathrm{cm^2}
+=1.96\times10^{-4}\,\mathrm{m^2}$, giving
+$J\simeq9.43\times10^4\,\mathrm{A/m^2}$. The sketch labels the area
+$2.08\,\mathrm{cm^2}$, which gives $8.89\times10^4\,\mathrm{A/m^2}$.
+The current is the same in both calculations.
+
+\clearpage
+\subsection*{Voltage drop, Ohm's law, and resistivity}
+
+Maintaining a potential difference across a wire sets up an electric
+field in the material. For a metal wire in steady conditions, the
+conventional current points from the higher-potential end toward the
+lower-potential end. For an ohmic element at fixed temperature,
+current is proportional to the voltage drop:
+\[
+\Delta V_{\rm drop}=IR,\qquad
+1\,\Omega=1\,\mathrm{V/A}.
+\]
+Here $I$ is positive in the direction of the assumed drop. $R$ is the
+resistance. A component is ohmic over a range of conditions if its
+current--voltage graph is linear there. For example, a wire that carries
+$1.0\,\mathrm A$ at $50\,\mathrm V$ has $R=50\,\Omega$ and would carry
+$2.6\,\mathrm A$ at $130\,\mathrm V$ if that resistance stays constant.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[inkblue,thick,fill=inkblue!8] (-2.86,-.51) rectangle (2.86,.51);
+  \filldraw[fill=rust!16,draw=rust] (-2.86,0) ellipse (.25 and .51);
+  \draw[inkblue,thick] (2.86,.51) arc[start angle=90,end angle=-90,x radius=.25,y radius=.51];
+  \draw[<->,gray] (-2.86,.89)--node[fill=white] {$\ell$}(2.86,.89);
+  \draw[current] (-1.45,0)--(1.45,0) node[above] {$I$};
+  \node[rust,left] at (-3.09,0) {$A$};
+  \node[below] at (-2.86,-.52) {$V_{\rm left}$};
+  \node[below] at (2.86,-.52) {$V_{\rm right}$};
+\end{tikzpicture}
+\diagramcaption{A uniform wire has a material resistivity $\rho$ and
+a resistance determined by its length $\ell$ and cross section $A$.}
+\end{center}
+
+For a homogeneous ohmic material, the field and current density in the
+uniform wire satisfy $E=\rho J$. Using $E=\Delta V_{\rm drop}/\ell$
+and $J=I/A$ gives
+\[
+\Delta V_{\rm drop}=\rho\frac{I}{A}\ell
+\quad\Longrightarrow\quad
+\boxed{R=\rho\frac{\ell}{A}}.
+\]
+Resistivity $\rho$, measured in $\Omega\,\mathrm m$, depends on the
+material and its temperature. Resistance also depends on the wire
+dimensions. Doubling the length doubles $R$, and doubling the area
+halves it, when the other quantities stay fixed.
+
+\subsection*{Assignment 5, Question 3. A tungsten wire}
+
+Use $\rho=5.6\times10^{-8}\,\Omega\,\mathrm m$,
+$\ell=1.5\,\mathrm m$, $A=0.40\,\mathrm{mm^2}=4.0\times10^{-7}\,\mathrm{m^2}$,
+and a drop of $0.50\,\mathrm V$:
+\[
+R=\frac{(5.6\times10^{-8})(1.5)}{4.0\times10^{-7}}\,\Omega
+  =0.21\,\Omega,
+\qquad
+I=\frac{0.50\,\mathrm V}{0.21\,\Omega}\simeq2.38\,\mathrm A.
+\]
+A square millimetre is $10^{-6}\,\mathrm{m^2}$ because the length
+conversion factor is squared.
+
+\clearpage
+\subsection*{Electrical power and energy}
+
+A charge amount $dQ$ passing through a device from higher to lower
+potential transfers energy $dW=\Delta V_{\rm drop}\,dQ$ to the device
+under the passive sign convention. The electrical power absorbed is
+\[
+P=\frac{dW}{dt}=I\Delta V_{\rm drop},
+\qquad
+1\,\mathrm W=1\,\mathrm{J/s}.
+\]
+Use the voltage drop measured from the terminal where conventional
+current enters to the terminal where it leaves. Combining this with
+Ohm's law for a resistor gives
+\[
+P=I^2R=\frac{(\Delta V_{\rm drop})^2}{R}.
+\]
+Energy is power integrated over time. For constant power,
+$W=P\Delta t$. A kilowatt-hour is an energy unit,
+$1\,\mathrm{kWh}=3.6\times10^6\,\mathrm J$.
+
+\textbf{Example. A $480\,\mathrm W$ toaster.}
+Model the toaster as a resistive load with a $120\,\mathrm V$
+drop. Its operating current and resistance in this model are
+\[
+I=\frac{480\,\mathrm W}{120\,\mathrm V}=4.0\,\mathrm A,
+\qquad
+R=\frac{120\,\mathrm V}{4.0\,\mathrm A}=30\,\Omega.
+\]
+Running for five minutes at that power uses $0.040\,\mathrm{kWh}$,
+or $1.44\times10^5\,\mathrm J$. The device transfers electrical
+energy mainly to heat. The ideal $120\,\mathrm V$ DC source below
+uses the same voltage for circuit bookkeeping.
+
+\subsection*{A closed loop with an ideal source and a resistor}
+
+Represent the source, load, and wires by symbols. The ideal source
+maintains a specified potential difference. Ideal wires have zero
+resistance, so there is no voltage drop along each connecting wire.
+In steady state the same current flows around this single loop,
+because charge does not accumulate at the connections.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[thick] (0,2.95)--(4.7,2.95)--(4.7,2.12)
+    --(4.49,2.00)--(4.91,1.82)--(4.49,1.64)--(4.91,1.46)
+    --(4.49,1.28)--(4.91,1.10)--(4.7,.98)--(4.7,0)--(0,0)--(0,.99);
+  \draw[thick] (0,1.95)--(0,2.95);
+  \draw[thick] (0,1.47) circle (.48);
+  \node at (0,1.67) {$+$};
+  \node at (0,1.26) {$-$};
+  \node[left] at (-.56,1.48) {$120\,\mathrm V$};
+  \node[right] at (5.03,1.55) {$30\,\Omega$};
+  \draw[current] (1.63,2.95)--(2.96,2.95) node[midway,above] {$I$};
+  \draw[current] (3.03,0)--(1.69,0);
+  \foreach \x/\y/\label/\place in {0/2.95/A/above left,4.7/2.95/B/above right,4.7/0/C/below right,0/0/D/below left}
+    \node[terminal,label=\place:$\label$] at (\x,\y) {};
+  \draw[thick] (0,0)--(0,-.33) (-.25,-.33)--(.25,-.33)
+    (-.16,-.44)--(.16,-.44) (-.07,-.55)--(.07,-.55);
+  \node[below] at (0,-.55) {$V_D=0$};
+\end{tikzpicture}
+\diagramcaption{An ideal source and a resistor form one closed loop.
+The ground symbol marks the reference node for the calculation.}
+\end{center}
+
+\clearpage
+\subsection*{Node voltage and voltage across a component}
+
+A \emph{node} is a set of points connected by ideal wire. The circuit
+on the preceding page has two nodes. Choose $V_D=0$ as the reference.
+Points $C$ and $D$ lie on the same wire, so $V_C=0$. The source raises
+the potential by $120\,\mathrm V$ from $D$ to $A$, so
+$V_A=120\,\mathrm V$. Points $A$ and $B$ lie on the same wire, so
+$V_B=120\,\mathrm V$.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Traversal & Potential change & Reason \\
+\midrule
+$D\to A$ & $+120\,\mathrm V$ & Cross the source from $-$ to $+$ \\
+$A\to B$ & $0$ & Ideal wire \\
+$B\to C$ & $-IR=-120\,\mathrm V$ & Cross the resistor with the current \\
+$C\to D$ & $0$ & Ideal wire \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The potential returns to its starting value after one complete loop:
+\[
+120\,\mathrm V-IR=0
+\quad\Longrightarrow\quad
+I=\frac{120\,\mathrm V}{30\,\Omega}=4.0\,\mathrm A.
+\]
+The resistor's drop is $V_B-V_C=120\,\mathrm V$, while the
+change when walking from $B$ to $C$ is $V_C-V_B=-120\,\mathrm V$.
+The source supplies $480\,\mathrm W$ and the resistor absorbs
+$480\,\mathrm W$. Choosing another reference would add the same
+constant to all node voltages and leave every voltage difference
+unchanged.
+
+\textbf{Ideal-wire approximation.} If the connecting wires together
+had resistance $0.03\,\Omega$, their total drop at about $4\,\mathrm A$
+would be about $0.12\,\mathrm V$. That is small compared with the
+$120\,\mathrm V$ supply in this model.
+
+\subsection*{Check your understanding}
+\begin{enumerate}
+  \item A resistor's voltage drop doubles while its resistance stays
+    constant. How do the current and dissipated power change?
+  \item Take the upper node in the one-loop circuit as $0\,\mathrm V$.
+    What is the lower node voltage and what current flows?
+  \item If the time dependence of a measured cumulative charge is
+    $Q(t)$, which operation gives the instantaneous current?
+\end{enumerate}
+{\small\textbf{Answers.} (1) The current doubles and the power
+quadruples. (2) The lower node is at $-120\,\mathrm V$, and the current
+is $4.0\,\mathrm A$ clockwise. (3) Differentiate $Q(t)$ with respect to time.}
+
+\vfill
+{\small\textbf{Course sources.} \textit{More on Capacitors.pdf} and
+\textit{ElectricCurrentandCircuits.pdf}. Assignment numbers and
+numerical variants follow the handwritten source.}

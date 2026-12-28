@@ -64,6 +64,16 @@ electric flux, Gauss's law, and electric potential. Edit the
 [Week 4 source](LectureNotes/Week4/lecture-notes.tex) and run
 `latexmk -cd -pdf LectureNotes/phys202-week4.tex` to build it.
 
+[Week 5 PDF](output/pdf/PHYS202-Week5.pdf) covers Gauss's law,
+capacitance, stored energy, and Assignment 4 examples. Edit the
+[Week 5 source](LectureNotes/Week5/lecture-notes.tex) and run
+`latexmk -cd -pdf LectureNotes/phys202-week5.tex` to build it.
+
+[Week 6 PDF](output/pdf/PHYS202-Week6.pdf) covers capacitor examples,
+current, resistance, electrical power, and a one-loop DC circuit. Edit the
+[Week 6 source](LectureNotes/Week6/lecture-notes.tex) and run
+`latexmk -cd -pdf LectureNotes/phys202-week6.tex` to build it.
+
 Example Python codes and notebooks
 ---------------------------
 
